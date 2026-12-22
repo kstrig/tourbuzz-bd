@@ -2948,14 +2948,10 @@ function admin(){
  if(!wasOpen)setTimeout(topScroll,30);
  if(!adminOn){
   el.innerHTML='<div class="tb-alogin"><div class="tb-alogin-card">'
-  +'<span class="lg"><img src="'+esc(logoSrc())+'" alt="Tourbuzz BD"></span>'
-  +'<h3>Admin Panel</h3><p>মোবাইল নম্বর অথবা Gmail আর পাসওয়ার্ড দিয়ে ঢুকুন। যার যার অনুমতি অনুযায়ী প্যানেল খুলবে।</p>'
-  +'<label>মোবাইল নম্বর অথবা Gmail</label>'
-  +'<input id="adm-id" autocomplete="username" placeholder="01XXXXXXXXX অথবা yourname@gmail.com" aria-label="মোবাইল নম্বর অথবা Gmail">'
-  +'<label>পাসওয়ার্ড</label>'+passField('adm-pass','পাসওয়ার্ড দিন')
+  +'<input id="adm-id" autocomplete="username" placeholder="মোবাইল নম্বর অথবা Gmail" aria-label="মোবাইল নম্বর অথবা Gmail">'
+  +passField('adm-pass','পাসওয়ার্ড')
   +'<div class="tb-err" id="adm-err"></div>'
-  +'<button class="tb-btn" data-act="adminLogin">ঢুকুন</button>'
-  +'<button class="back" data-act="adminClose">← ওয়েবসাইটে ফিরুন</button>'
+  +'<button class="tb-btn" data-act="adminLogin">লগইন</button>'
   +'</div></div>';
   var idf=$('adm-id');
   if(idf)idf.focus();

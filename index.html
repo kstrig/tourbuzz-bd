@@ -985,6 +985,38 @@ html[lang="bn"] .tb-sample-body h3{font-family:'Noto Serif Bengali',serif}
 .tb-role.owner{background:#C9A45C;color:#241A05}
 .tb-role.manager{background:#1E7A5A;color:#EAF7F0}
 .tb-role.staff{background:#3E5C50;color:#DCE9E2}
+.tb-auser{width:100%;text-align:left;font-family:inherit;cursor:pointer}
+.tb-auser .contact{display:block;color:#D9C89A;font-size:12.5px;margin-top:4px;word-break:break-all;line-height:1.5}
+.tb-auser .go{margin-left:auto;color:#F3DFA8;font-size:20px;flex:none}
+.tb-disabled-badge{display:inline-block;background:#F7DEDC;color:#9C211A;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:800;margin-left:6px}
+.tb-team-row.off{opacity:.62}
+.tb-profile-head{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.tb-profile-head .av{flex:none;width:72px;height:72px;border-radius:50%;background:#164734;color:#F3DFA8;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:30px}
+.tb-profile-head .who{flex:1 1 220px;min-width:0}
+.tb-profile-head .who h3{margin:0 0 4px;font-size:24px;color:var(--th-ink,#17233B)}
+.tb-profile-head .who p{margin:6px 0 0;color:var(--th-muted,#5b5a4e);line-height:1.8;word-break:break-all}
+.tb-perm-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.tb-perm-chips span{background:var(--th-soft,#F1EBDA);color:var(--th-ink,#17233B);border:1px solid var(--th-border,#e3d7ba);border-radius:999px;padding:3px 11px;font-size:13px;font-weight:700}
+.tb-act-list{display:flex;flex-direction:column}
+.tb-act-row{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding:10px 0;border-bottom:1px dashed var(--th-border,#ece2c8)}
+.tb-act-row:last-child{border-bottom:0}
+.tb-act-row .what{flex:1 1 220px;min-width:0;color:var(--th-ink,#17233B)}
+.tb-act-row .what small{display:block;color:var(--th-muted,#77725f);margin-top:2px;word-break:break-word}
+.tb-act-row time{color:var(--th-muted,#77725f);font-size:13px;font-weight:600;white-space:nowrap}
+.tb-member-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:18px}
+.tb-member-card{background:var(--th-surface,#FFFDF7);border:1px solid var(--th-border,#e3d7ba);border-radius:18px;padding:17px}
+.tb-member-card .top{display:flex;gap:11px;align-items:center;margin-bottom:10px}
+.tb-member-card .av{flex:none;width:46px;height:46px;border-radius:50%;background:#164734;color:#F3DFA8;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:19px}
+.tb-member-card .who{min-width:0;flex:1}
+.tb-member-card .who b{display:block;color:var(--th-ink,#17233B);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-member-card .who small{display:block;color:var(--th-muted,#77725f);word-break:break-all;margin-top:3px}
+.tb-member-card .nums{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0}
+.tb-member-card .nums b{font-size:21px;color:var(--th-primary,#164734);display:block;line-height:1.2}
+.tb-member-card .nums span{color:var(--th-muted,#77725f);font-size:13px;font-weight:600}
+.tb-assign{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.tb-assign label{margin:0}
+.tb-assign select{width:auto!important;min-width:170px}
+@media(max-width:700px){.tb-assign select{flex:1 1 180px}.tb-profile-head .av{width:58px;height:58px;font-size:24px}}
 .tb-anav{margin-top:8px;display:flex;flex-direction:column;gap:2px}
 .tb-anav .grp{font-size:11.5px;font-weight:800;letter-spacing:1.2px;color:#B9A97E;text-transform:uppercase;padding:14px 10px 5px}
 .tb-anav button{display:flex;align-items:center;gap:11px;width:100%;text-align:left;border:0;background:transparent;color:#E9E1D2;
@@ -2158,7 +2190,10 @@ var ROLEPERMS={
  manager:['dash','bookings','requests','reviews','packages','destinations','blog','gallery','faqs','services','cats','coupons','site','social','customers','newsletter'],
  staff:['dash','bookings','requests','reviews','customers','newsletter']};
 var ROLELABEL={owner:'প্রধান অ্যাডমিন',manager:'Manager · ম্যানেজার',staff:'Staff · স্টাফ'};
-if(!db.settings.adminUsers||!db.settings.adminUsers.length)
+if(!Array.isArray(db.settings.adminUsers)||!db.settings.adminUsers.length)
+ db.settings.adminUsers=[{id:'u-owner',name:'Admin',role:'owner',phone:'01850599232',email:'mddelowarhosain227@gmail.com',pass:'2026'}];
+db.settings.adminUsers=db.settings.adminUsers.filter(function(u){return u&&typeof u==='object'});
+if(!db.settings.adminUsers.length)
  db.settings.adminUsers=[{id:'u-owner',name:'Admin',role:'owner',phone:'01850599232',email:'mddelowarhosain227@gmail.com',pass:'2026'}];
 db.settings.adminUsers.forEach(function(u){
  if(u.pass==null)u.pass=u.pin||'';
@@ -2167,6 +2202,7 @@ db.settings.adminUsers.forEach(function(u){
  if(u.role==='owner'&&!u.phone&&!u.email){u.phone='01850599232';u.email='mddelowarhosain227@gmail.com'}});
 if(!db.settings.adminUsers.some(function(u){return u.role==='owner'}))
  db.settings.adminUsers[0].role='owner';
+if(!Array.isArray(db.settings.activityLog))db.settings.activityLog=[];
 var adminUser=null;
 function permsOf(u){if(!u)return [];
  if(u.role==='owner')return ALLPERMS.slice();
@@ -2179,12 +2215,98 @@ function need(lv){if(typeof lv==='string')return can(lv);
  if(lv>=3)return can('team')||can('settings')||can('delete');
  if(lv===2)return ['packages','destinations','blog','gallery','faqs','services','cats','coupons','site','social'].some(can);
  return !!adminUser}
-function normPhone(v){var d=String(v||'').replace(/\D/g,'');
+function bnDigits(v){return String(v==null?'':v)
+ .replace(/[০-৯]/g,function(c){return String('০১২৩৪৫৬৭৮৯'.indexOf(c))})
+ .replace(/[٠-٩]/g,function(c){return String('٠١٢٣٤٥٦٧٨٩'.indexOf(c))})}
+function normPhone(v){var d=bnDigits(v).replace(/\D/g,'');
+ if(d.indexOf('00880')===0)d=d.slice(2);
  if(d.indexOf('880')===0&&d.length===13)d='0'+d.slice(3);
+ else if(d.length===10&&d.charAt(0)==='1')d='0'+d;
  return d}
-function normEmail(v){return String(v||'').trim().toLowerCase()}
+function normEmail(v){return bnDigits(v).replace(/\s+/g,'').toLowerCase()}
+function normPass(v){return bnDigits(v).trim()}
+/* Default Admin login. It keeps working even if this browser saved old or
+   broken team data, UNTIL the login number/Gmail/password is changed from
+   inside Admin (Settings or Team) — that sets adminCredChanged and the
+   default stops working, so a changed login stays changed. */
+var DEFAULT_ADMIN={phone:'01850599232',email:'mddelowarhosain227@gmail.com',pass:'2026'};
+function defaultAdminUser(){
+ if(!Array.isArray(db.settings.adminUsers))db.settings.adminUsers=[];
+ db.settings.adminUsers=db.settings.adminUsers.filter(function(u){return u&&typeof u==='object'});
+ var matches=db.settings.adminUsers.filter(function(x){
+  return normPhone(x.phone)===DEFAULT_ADMIN.phone||normEmail(x.email)===DEFAULT_ADMIN.email});
+ var u=matches.filter(function(x){return x.role==='owner'})[0]||matches[0];
+ if(!u){
+  u=db.settings.adminUsers.filter(function(x){return x.role==='owner'})[0];
+  if(u){u.phone=DEFAULT_ADMIN.phone;u.email=DEFAULT_ADMIN.email}
+  else{u={id:'u-owner',name:'Admin',role:'owner',phone:DEFAULT_ADMIN.phone,
+   email:DEFAULT_ADMIN.email,pass:DEFAULT_ADMIN.pass};
+   db.settings.adminUsers.unshift(u)}}
+ u.role='owner';u.perms=ALLPERMS.slice();
+ if(!u.name)u.name='Admin';
+ if(!normPhone(u.phone))u.phone=DEFAULT_ADMIN.phone;
+ if(!normEmail(u.email))u.email=DEFAULT_ADMIN.email;
+ if(u.pass==null||String(u.pass)==='')u.pass=DEFAULT_ADMIN.pass;
+ try{save()}catch(e){}
+ return u}
+/* ===== Activity log, profile & assigned work (Boss, 2026-12-23) =====
+   Every Admin action is recorded with the member's name, so each member
+   sees their own work in their profile and the main Admin sees a report
+   of who did how much. Stored with the rest of the panel data. */
+function activityLog(){if(!Array.isArray(db.settings.activityLog))db.settings.activityLog=[];
+ return db.settings.activityLog}
+function logAct(action,detail){if(!adminUser||!action)return;
+ var log=activityLog();
+ log.unshift({id:'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+  ts:new Date().toISOString(),userId:adminUser.id||'',name:adminUser.name||'Admin',
+  role:adminUser.role||'',action:action,detail:detail||''});
+ if(log.length>600)db.settings.activityLog=log.slice(0,600);
+ try{save()}catch(e){}}
+function actTime(ts){var d=new Date(ts);if(isNaN(d.getTime()))return '';
+ return d.toLocaleDateString('bn-BD',{day:'numeric',month:'short',year:'numeric'})+' · '
+ +d.toLocaleTimeString('bn-BD',{hour:'numeric',minute:'2-digit'})}
+function isTodayAct(e){var d=new Date(e.ts),n=new Date();
+ return d.getFullYear()===n.getFullYear()&&d.getMonth()===n.getMonth()&&d.getDate()===n.getDate()}
+function activityOf(u){return activityLog().filter(function(e){
+ return (u.id&&e.userId===u.id)||(!e.userId&&e.name===u.name)})}
+function myActivity(){return adminUser?activityOf(adminUser):[]}
+function actCounts(entries){var m={};entries.forEach(function(e){m[e.action]=(m[e.action]||0)+1});
+ return Object.keys(m).map(function(k){return [k,m[k]]}).sort(function(a,b){return b[1]-a[1]})}
+function actRows(entries,showName){
+ if(!entries.length)return '<div class="tb-empty">এখনো কোনো কাজের হিসাব জমা হয়নি। প্যানেলে কাজ করলেই এখানে দেখা যাবে।</div>';
+ return '<div class="tb-act-list">'+entries.map(function(e){
+  return '<div class="tb-act-row"><span class="what">'+(showName?'<b>'+esc(e.name||'Admin')+'</b> — ':'')
+  +esc(e.action)+(e.detail?'<small>'+esc(e.detail)+'</small>':'')+'</span>'
+  +'<time>'+esc(actTime(e.ts))+'</time></div>'}).join('')+'</div>'}
+function memberById(id){return (db.settings.adminUsers||[]).filter(function(u){return u&&u.id===id})[0]||null}
+function assignKindLabel(list){return list==='bookings'?'বুকিং':list==='planner'?'কাস্টম ট্যুরের অনুরোধ':'সাপোর্ট টিকিট'}
+function assignedWork(userId){var out=[];
+ (db.bookings||[]).forEach(function(b){if(b.assignedTo===userId&&(b.status==='Pending'||b.status==='Confirmed'))
+  out.push({kind:'বুকিং',tab:'bookings',title:(b.id||'')+' · '+(b.pkg||''),
+   sub:(b.name||'')+' · '+(b.dateText||b.date||''),status:b.status})});
+ (db.planner||[]).forEach(function(r){if(r.assignedTo===userId&&r.status!=='Done')
+  out.push({kind:'কাস্টম ট্যুরের অনুরোধ',tab:'requests',title:(r.id||'')+' · '+(r.dest||''),
+   sub:r.name||'',status:r.status||'New'})});
+ (db.tickets||[]).forEach(function(t){if(t.assignedTo===userId&&t.status!=='Closed')
+  out.push({kind:'সাপোর্ট টিকিট',tab:'requests',title:(t.id||'')+' · '+(t.sub||''),
+   sub:t.name||'',status:t.status||'Open'})});
+ return out}
+function openAssignedCount(userId){return assignedWork(userId).length}
+function assignSelect(list,i,item){
+ var cur=item.assignedTo||'';
+ if(!can('team')){
+  var m=memberById(cur);
+  return '<div class="tb-assign"><label>দায়িত্বে:</label><b>'
+   +esc(m?m.name:(item.assignedName||'কাউকে দেওয়া হয়নি'))+'</b></div>'}
+ return '<div class="tb-assign"><label>দায়িত্বে দিন:</label>'
+ +'<select data-change="assign" data-a="'+list+'" data-b="'+i+'" aria-label="কাজের দায়িত্ব কাকে দেবেন">'
+ +'<option value=""'+(!cur?' selected':'')+'>কাউকে দেওয়া হয়নি</option>'
+ +(db.settings.adminUsers||[]).filter(function(u){return u&&!u.disabled}).map(function(u){
+   return '<option value="'+esc(u.id)+'"'+(cur===u.id?' selected':'')+'>'
+    +esc(u.name)+' · '+esc(ROLELABEL[u.role]||u.role)+'</option>'}).join('')
+ +'</select></div>'}
 function passField(id,ph,extra){
- return '<div class="tb-pass"><input id="'+id+'" type="password" autocomplete="current-password" placeholder="'+esc(ph||'পাসওয়ার্ড')+'" aria-label="'+esc(ph||'পাসওয়ার্ড')+'" '+(extra||'')+'>'
+ return '<div class="tb-pass"><input id="'+id+'" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="'+esc(ph||'পাসওয়ার্ড')+'" aria-label="'+esc(ph||'পাসওয়ার্ড')+'" '+(extra||'')+'>'
  +'<button type="button" class="tb-eye" data-act="eye" data-a="'+id+'" aria-label="পাসওয়ার্ড দেখুন / লুকান" title="পাসওয়ার্ড দেখুন / লুকান">'
  +'<svg class="eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3.2"/></svg>'
  +'<svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 6.1A9.8 9.8 0 0 1 12 6c6 0 9.5 6 9.5 6a17.6 17.6 0 0 1-3.3 3.7M6.6 7.4A16.9 16.9 0 0 0 2.5 12S6 18 12 18c1.2 0 2.3-.2 3.3-.6"/><path d="M9.9 9.9a3.2 3.2 0 0 0 4.2 4.2"/></svg>'
@@ -2992,7 +3114,7 @@ function admin(){
  if(!wasOpen)setTimeout(topScroll,30);
  if(!adminOn){
   el.innerHTML='<div class="tb-alogin"><div class="tb-alogin-card">'
-  +'<input id="adm-id" autocomplete="username" placeholder="মোবাইল নম্বর অথবা Gmail" aria-label="মোবাইল নম্বর অথবা Gmail">'
+  +'<input id="adm-id" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="মোবাইল নম্বর অথবা Gmail" aria-label="মোবাইল নম্বর অথবা Gmail">'
   +passField('adm-pass','পাসওয়ার্ড')
   +'<div class="tb-err" id="adm-err"></div>'
   +'<button class="tb-btn" data-act="adminLogin">লগইন</button>'
@@ -3090,6 +3212,8 @@ var AICONS={
  customers:'<circle cx="9" cy="8.5" r="3.4"/><path d="M3.5 20c1.2-3.2 3.2-4.8 5.5-4.8s4.3 1.6 5.5 4.8M16 5.4a3.4 3.4 0 0 1 0 6.2M17.8 15.5c1.5.7 2.6 2.2 3.2 4.5"/>',
  newsletter:'<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/>',
  team:'<circle cx="9" cy="8.5" r="3.4"/><path d="M3.5 20c1.2-3.2 3.2-4.8 5.5-4.8s4.3 1.6 5.5 4.8M16 5.4a3.4 3.4 0 0 1 0 6.2M17.8 15.5c1.5.7 2.6 2.2 3.2 4.5"/>',
+ profile:'<circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.7-5 7-5s5.8 1.6 7 5"/>',
+ activity:'<path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15v-4M12 15V8M16 15v-6"/>',
  settings:'<circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>'};
 function aIcon(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(AICONS[k]||AICONS.dash)+'</svg>'}
 
@@ -3108,9 +3232,88 @@ function orderDestPanel(){
  +'<p style="color:#5b5a4e;line-height:1.7;margin:4px 0 0">চালু থাকলে বুকিং বা কাস্টম ট্যুর ফর্মে ক্লিক করলেই আগে নাম + মোবাইল নম্বর অথবা নাম + Gmail দিয়ে লগইন করতে হবে। অর্ডার তার প্রোফাইলের “আমার অর্ডার”-এ দেখাবে। বন্ধ করলে লগইন ছাড়াই ফর্ম পূরণ করা যাবে।</p></div>'
  +'<button type="button" class="tb-toggle'+(loginRequired()?'':' off')+'" data-act="loginToggle" aria-pressed="'+(loginRequired()?'true':'false')+'">'+(loginRequired()?'লগইন চালু আছে':'লগইন বন্ধ আছে')+'</button>'
  +'</div><div class="tb-err" id="lr-msg"></div></div>'}
+function loginCredPanel(){
+ var u=adminUser||{};
+ return '<div class="tb-panel" style="margin-bottom:18px"><h3>Admin লগইন বদলান</h3>'
+ +'<p style="color:#5b5a4e;line-height:1.7;margin:0 0 14px">এখান থেকে আপনার লগইনের মোবাইল নম্বর, Gmail আর পাসওয়ার্ড বদলাতে পারবেন। বদলাতে হলে আগে বর্তমান পাসওয়ার্ড দিতে হবে। সেভ করার পর নতুন নম্বর/Gmail আর নতুন পাসওয়ার্ড দিয়েই লগইন করতে হবে — আগেরটা আর কাজ করবে না।</p>'
+ +'<div class="tb-f2"><div><label>লগইন মোবাইল নম্বর</label><input id="lc-phone" type="tel" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" value="'+esc(u.phone||'')+'" placeholder="01XXXXXXXXX"></div>'
+ +'<div><label>লগইন Gmail</label><input id="lc-email" type="email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" value="'+esc(u.email||'')+'" placeholder="yourname@gmail.com"></div>'
+ +'<div><label>বর্তমান পাসওয়ার্ড *</label>'+passField('lc-cur','বর্তমান পাসওয়ার্ড')+'</div>'
+ +'<div><label>নতুন পাসওয়ার্ড (না বদলালে খালি রাখুন)</label>'+passField('lc-new','নতুন পাসওয়ার্ড')+'</div>'
+ +'<div><label>নতুন পাসওয়ার্ড আবার লিখুন</label>'+passField('lc-new2','নতুন পাসওয়ার্ড আবার')+'</div></div>'
+ +'<div style="margin-top:14px"><button class="tb-btn" data-act="loginCredSave">লগইন তথ্য সেভ করুন</button></div>'
+ +'<div class="tb-err" id="lc-msg"></div></div>'}
+function profileAdmin(){
+ var u=adminUser,mine=myActivity(),work=assignedWork(u.id);
+ var today=mine.filter(isTodayAct).length;
+ var perms=permsOf(u).map(function(p){
+  var f=PERMS.filter(function(x){return x[0]===p})[0];return f?f[1]:p});
+ var h='<div class="tb-panel" style="margin-bottom:18px"><div class="tb-profile-head">'
+ +'<span class="av">'+esc((u.name||'A').trim().charAt(0))+'</span>'
+ +'<span class="who"><h3>'+esc(u.name)+'</h3>'
+ +'<span class="tb-role '+u.role+'">'+esc(ROLELABEL[u.role]||u.role)+'</span>'
+ +(u.disabled?'<span class="tb-disabled-badge">বন্ধ আছে</span>':'')
+ +'<p>'+(u.phone?'মোবাইল: <b>'+esc(u.phone)+'</b>':'মোবাইল দেওয়া নেই')
+ +(u.email?'<br>Gmail: <b>'+esc(u.email)+'</b>':'<br>Gmail দেওয়া নেই')+'</p>'
+ +'<div class="tb-perm-chips">'+perms.map(function(p){return '<span>'+esc(p)+'</span>'}).join('')+'</div>'
+ +'</span></div></div>';
+ h+='<div class="tb-stat" style="margin-bottom:18px">'
+ +'<div><b>'+work.length+'</b><span>আমার অ্যাসাইন করা খোলা কাজ</span></div>'
+ +'<div><b>'+today+'</b><span>আজকের অ্যাকশন</span></div>'
+ +'<div><b>'+mine.length+'</b><span>মোট অ্যাকশন</span></div></div>';
+ h+='<div class="tb-panel" style="margin-bottom:18px"><h3>আমার অ্যাসাইন করা কাজ</h3>'
+ +(work.length?'<div class="tb-recent">'+work.map(function(w){
+   return '<div class="r"><div class="m"><b>'+esc(w.kind)+' — '+esc(w.title)+'</b>'
+   +'<small>'+esc(w.sub)+'</small></div>'
+   +'<span class="tb-st '+esc(w.status)+'">'+esc(w.status)+'</span>'
+   +(canTab(w.tab)?'<button class="tb-btn ghost small" data-act="atab" data-a="'+w.tab+'">খুলুন</button>':'')
+   +'</div>'}).join('')+'</div>'
+  :'<div class="tb-empty">এখনো কোনো কাজ আপনাকে অ্যাসাইন করা হয়নি। বুকিং, অনুরোধ বা টিকিটে “দায়িত্বে দিন” থেকে কাজ দিলে এখানে দেখা যাবে।</div>')
+ +'</div>';
+ var counts=actCounts(mine);
+ h+='<div class="tb-panel" style="margin-bottom:18px"><h3>আমার অ্যাক্টিভিটি</h3>'
+ +(counts.length?'<div class="tb-perm-chips" style="margin:0 0 8px">'+counts.map(function(c){
+   return '<span>'+esc(c[0])+' · '+c[1]+' বার</span>'}).join('')+'</div>':'')
+ +actRows(mine.slice(0,50),false)+'</div>';
+ h+=loginCredPanel();
+ return h}
+function activityAdmin(){
+ var log=activityLog();
+ var members=(db.settings.adminUsers||[]).slice();
+ log.forEach(function(e){
+  if(e.userId&&!members.some(function(u){return u.id===e.userId}))
+   members.push({id:e.userId,name:e.name||'Admin',role:e.role||'staff',phone:'',email:'',gone:true})});
+ var today=log.filter(isTodayAct).length;
+ var openAssigned=members.reduce(function(s,u){return s+openAssignedCount(u.id)},0);
+ var h='<div class="tb-panel" style="margin-bottom:18px"><h3>কে কতটা কাজ করেছেন</h3>'
+ +'<p style="color:var(--th-muted,#5b5a4e);line-height:1.7;margin:0">প্রত্যেক টিম মেম্বার প্যানেলে যা যা করেছেন — লগইন, বুকিং, প্যাকেজ, লেখা, ছবি, সেটিংস — সব কাজের হিসাব এখানে জমা হয়।</p></div>';
+ h+='<div class="tb-stat" style="margin-bottom:18px">'
+ +'<div><b>'+log.length+'</b><span>মোট অ্যাকশন</span></div>'
+ +'<div><b>'+today+'</b><span>আজকের অ্যাকশন</span></div>'
+ +'<div><b>'+members.length+'</b><span>টিম মেম্বার</span></div>'
+ +'<div><b>'+openAssigned+'</b><span>অ্যাসাইন করা খোলা কাজ</span></div></div>';
+ h+='<div class="tb-member-grid">'+members.map(function(u){
+  var entries=activityOf(u),counts=actCounts(entries);
+  var last=entries[0]?actTime(entries[0].ts):'এখনো কাজ করেননি';
+  return '<div class="tb-member-card"><div class="top"><span class="av">'
+  +esc((u.name||'A').trim().charAt(0))+'</span>'
+  +'<span class="who"><b>'+esc(u.name)+'</b>'
+  +'<span class="tb-role '+u.role+'">'+esc(ROLELABEL[u.role]||u.role)+'</span>'
+  +(u.disabled?'<span class="tb-disabled-badge">বন্ধ আছে</span>':'')
+  +(u.gone?'<span class="tb-disabled-badge">অ্যাকাউন্ট মুছে ফেলা</span>':'')
+  +'<small>'+esc([u.phone||'',u.email||''].filter(Boolean).join(' · ')||'নম্বর/Gmail নেই')+'</small></span></div>'
+  +'<div class="nums"><span><b>'+entries.length+'</b><span>মোট কাজ</span></span>'
+  +'<span><b>'+entries.filter(isTodayAct).length+'</b><span>আজ</span></span>'
+  +'<span><b>'+openAssignedCount(u.id)+'</b><span>খোলা অ্যাসাইন কাজ</span></span></div>'
+  +'<p style="margin:0 0 8px;color:var(--th-muted,#5b5a4e);font-size:13.5px">শেষ অ্যাক্টিভিটি: '+esc(last)+'</p>'
+  +(counts.length?'<div class="tb-perm-chips">'+counts.slice(0,6).map(function(c){
+    return '<span>'+esc(c[0])+' · '+c[1]+'</span>'}).join('')+'</div>':'')
+  +'</div>'}).join('')+'</div>';
+ h+='<div class="tb-panel"><h3>সবার সাম্প্রতিক কাজ</h3>'+actRows(log.slice(0,80),true)+'</div>';
+ return h}
 function teamAdmin(){
  var h='<div class="tb-role-cards">'
- +[['owner','প্রধান অ্যাডমিন','সবকিছু করতে পারবেন — প্যাকেজ, লেখা, ছবি, থিম, সেটিংস, ব্যাকআপ, টিমের রোল আর মুছে ফেলা। সব অনুমতি সবসময় চালু থাকে।'],
+ +[['owner','প্রধান অ্যাডমিন','সবকিছু করতে পারবেন — প্যাকেজ, লেখা, ছবি, থিম, সেটিংস, ব্যাকআপ আর কাজের রিপোর্ট। যেকোনো টিম অ্যাকাউন্ট মুছা, বন্ধ/চালু করা, পাসওয়ার্ড রিসেট আর রোল/অনুমতি বদল — সবই এখান থেকে। সব অনুমতি সবসময় চালু থাকে।'],
    ['manager','Manager · ম্যানেজার','শুরুতে প্যাকেজ, গন্তব্য, ব্লগ, ছবি, ওয়েবসাইটের লেখা, কুপন আর বুকিংয়ের অনুমতি থাকে। নিচে টিক বদলে নিজের মতো সাজাতে পারবেন।'],
    ['staff','Staff · স্টাফ','শুরুতে শুধু বুকিং, অনুরোধ, রিভিউ, কাস্টমার আর নিউজলেটারের অনুমতি থাকে। নিচে টিক বদলে নিজের মতো সাজাতে পারবেন।']]
   .map(function(r){return '<div class="tb-role-card"><span class="tb-role '+r[0]+'">'+r[1]+'</span><h4>'+r[1]+'</h4><p>'+r[2]+'</p></div>'}).join('')
@@ -3129,40 +3332,60 @@ function teamAdmin(){
  +'<div class="tb-panel"><h3>টিম মেম্বার ('+db.settings.adminUsers.length+' জন)</h3>'
  +db.settings.adminUsers.map(function(u){
    var self=adminUser&&u.id===adminUser.id;
-   var contact=[u.phone||'',u.email?'Gmail সেট করা আছে':''].filter(Boolean).join(' · ');
-   return '<div class="tb-team-row"><span class="av">'+esc((u.name||'A').trim().charAt(0))+'</span>'
+   var contact=[u.phone||'',u.email||''].filter(Boolean).join(' · ');
+   return '<div class="tb-team-row'+(u.disabled?' off':'')+'"><span class="av">'+esc((u.name||'A').trim().charAt(0))+'</span>'
    +'<span class="who"><b>'+esc(u.name)+(self?' (আপনি)':'')+'</b>'
    +'<span class="tb-role '+u.role+'">'+esc(ROLELABEL[u.role]||u.role)+'</span>'
+   +(u.disabled?'<span class="tb-disabled-badge">বন্ধ আছে — লগইন করতে পারবে না</span>':'')
    +(contact?'<small>'+esc(contact)+'</small>':'<small>লগইনের মোবাইল/Gmail দেওয়া নেই — নিচে বসিয়ে দিন</small>')+'</span>'
-   +(self?'':'<button class="tb-btn small" style="background:#b3261e;border-color:#b3261e" data-act="teamDel" data-a="'+esc(u.id)+'">মুছুন</button>')
-   +'<details class="tb-team-edit"><summary>রোল, অনুমতি ও লগইন বদলান</summary><div class="in">'
+   +(self?'':'<button class="tb-btn ghost small" data-act="teamToggle" data-a="'+esc(u.id)+'">'+(u.disabled?'চালু করুন':'বন্ধ করুন')+'</button>'
+   +'<button class="tb-btn small" style="background:#b3261e;border-color:#b3261e" data-act="teamDel" data-a="'+esc(u.id)+'">মুছুন</button>')
+   +'<details class="tb-team-edit"><summary>রোল, অনুমতি, লগইন ও পাসওয়ার্ড রিসেট</summary><div class="in">'
    +'<div class="tb-f2"><div><label>নাম</label><input id="up-name-'+esc(u.id)+'" value="'+esc(u.name||'')+'"></div>'
    +'<div><label>রোল</label><select id="up-role-'+esc(u.id)+'" data-change="upRole" data-a="'+esc(u.id)+'" aria-label="রোল বদলান">'
    +['owner','manager','staff'].map(function(r){return '<option value="'+r+'"'+(u.role===r?' selected':'')+'>'+ROLELABEL[r]+'</option>'}).join('')
    +'</select></div>'
    +'<div><label>মোবাইল নম্বর (লগইন)</label><input id="up-phone-'+esc(u.id)+'" type="tel" value="'+esc(u.phone||'')+'" placeholder="01XXXXXXXXX"></div>'
    +'<div><label>Gmail (লগইন)</label><input id="up-email-'+esc(u.id)+'" type="email" value="'+esc(u.email||'')+'" placeholder="yourname@gmail.com"></div>'
-   +'<div><label>নতুন পাসওয়ার্ড (খালি রাখলে আগেরটাই থাকবে)</label>'+passField('up-pass-'+esc(u.id),'নতুন পাসওয়ার্ড')+'</div></div>'
+   +'<div><label>পাসওয়ার্ড রিসেট — নতুন পাসওয়ার্ড (খালি রাখলে আগেরটাই থাকবে)</label>'+passField('up-pass-'+esc(u.id),'নতুন পাসওয়ার্ড')+'</div></div>'
    +'<label style="margin-top:14px">কী কী করতে পারবে — নিজের মতো টিক দিন</label>'
    +permBoxes('up-'+u.id,permsOf(u),u.role==='owner')
    +'<div style="margin-top:14px"><button class="tb-btn" data-act="teamSave" data-a="'+esc(u.id)+'">সেভ করুন</button></div>'
    +'</div></details></div>'}).join('')
+ +'<p style="color:var(--th-muted,#77725f);font-size:14px;line-height:1.7;margin:14px 0 0">বন্ধ করা অ্যাকাউন্ট লগইন করতে পারবে না, আবার চালু করলেই পারবে। নিজের অ্যাকাউন্ট আর শেষ প্রধান অ্যাডমিনের অ্যাকাউন্ট মুছা বা বন্ধ করা যায় না — যাতে প্যানেল থেকে লক হয়ে না যান।</p>'
  +'<div class="tb-err" id="tm-msg2"></div></div>';
  return h}
 
 var ATABS=[
- ['dash','ড্যাশবোর্ড','মূল'],['bookings','বুকিং','মূল'],['requests','অনুরোধ ও টিকিট','মূল'],['reviews','রিভিউ','মূল'],
+ ['profile','আমার প্রোফাইল','মূল'],['dash','ড্যাশবোর্ড','মূল'],['bookings','বুকিং','মূল'],['requests','অনুরোধ ও টিকিট','মূল'],['reviews','রিভিউ','মূল'],
  ['packages','প্যাকেজ','কনটেন্ট'],['destinations','গন্তব্য','কনটেন্ট'],['blog','ব্লগ','কনটেন্ট'],
  ['gallery','গ্যালারি ও সব ছবি','কনটেন্ট'],['faqs','প্রশ্ন-উত্তর','কনটেন্ট'],['services','সার্ভিস','কনটেন্ট'],
  ['cats','ভ্রমণের ধরন','কনটেন্ট'],['coupons','কুপন','কনটেন্ট'],
  ['site','ওয়েবসাইটের লেখা ও সেকশন','ওয়েবসাইট'],['social','যোগাযোগ ও সোশ্যাল','ওয়েবসাইট'],
  ['customers','কাস্টমার','কাস্টমার'],['newsletter','নিউজলেটার','কাস্টমার'],
- ['team','টিম ও রোল','সিস্টেম'],['settings','সেটিংস ও ব্যাকআপ','সিস্টেম']];
-function canTab(t){return can(t)}
+ ['activity','কাজের রিপোর্ট','সিস্টেম'],['team','টিম ও রোল','সিস্টেম'],['settings','সেটিংস ও ব্যাকআপ','সিস্টেম']];
+function canTab(t){if(t==='profile')return !!adminUser;
+ if(t==='activity')return !!adminUser&&adminUser.role==='owner';
+ return can(t)}
+function tabLabel(t){var f=ATABS.filter(function(x){return x[0]===t})[0];return f?f[1]:t}
+/* record panel button actions in the activity log (validation-heavy and
+   two-step-delete actions log themselves on success instead) */
+function logAdminAct(act,a,b){
+ var map={payVerify:'পেমেন্ট যাচাই করেছেন',reqDone:'কাস্টম ট্যুরের অনুরোধ সম্পন্ন করেছেন',
+  tkDone:'সাপোর্ট টিকিট বন্ধ করেছেন',saveSite:'ওয়েবসাইটের লেখা সেভ করেছেন',
+  logoReset:'আসল লোগো ফিরিয়ে এনেছেন',saveSocial:'যোগাযোগ ও সোশ্যাল সেভ করেছেন',
+  csv:'বুকিং CSV নামিয়েছেন',saveSettings:'সেটিংস সেভ করেছেন',
+  exportJson:'ব্যাকআপ নামিয়েছেন',loginToggle:'অর্ডারের আগে লগইন সেটিং বদলেছেন'};
+ if(act==='rv'){logAct(b==='approved'?'রিভিউ প্রকাশ করেছেন':'রিভিউ লুকিয়েছেন');return}
+ if(act==='itemToggle'){logAct('আইটেম দেখানো/লুকানো বদলেছেন',tabLabel(atab));return}
+ if(act==='secToggle'){logAct('সেকশন দেখানো/লুকানো বদলেছেন',a);return}
+ if(act==='socToggle'){logAct('সোশ্যাল লিংক দেখানো/লুকানো বদলেছেন',a);return}
+ if(act==='themeSet'){logAct('থিম বদলেছেন',a);return}
+ if(map[act])logAct(map[act])}
 var __lastAtab=null,__lastEditKey='';
 function renderAdmin(){
  if(!adminUser){admin();return}
- if(!db.settings.adminUsers||!db.settings.adminUsers.length)
+ if(!Array.isArray(db.settings.adminUsers)||!db.settings.adminUsers.length)
   db.settings.adminUsers=[{id:'u-owner',name:'Admin',role:'owner',phone:'01850599232',email:'mddelowarhosain227@gmail.com',pass:'2026'}];
  if(!canTab(atab))atab='dash';
  /* Stay where you are: remember scroll + unsaved fields, put them back
@@ -3184,7 +3407,7 @@ function renderAdmin(){
    root0.querySelectorAll('details').forEach(function(d){detOpen.push(!!d.open)})}}
  var tabs=ATABS.filter(function(t){return canTab(t[0])});
  var cur=tabs.filter(function(t){return t[0]===atab})[0]||tabs[0];
- var badges={bookings:db.bookings.filter(function(b){return b.status==='Pending'}).length,
+ var badges={profile:openAssignedCount(adminUser.id),bookings:db.bookings.filter(function(b){return b.status==='Pending'}).length,
   requests:(db.planner||[]).filter(function(r){return r.status!=='Done'}).length+db.tickets.filter(function(t){return t.status!=='Closed'}).length,
   reviews:db.reviews.filter(function(r){return r.status==='pending'}).length};
  var nav='',lastGrp='';
@@ -3195,12 +3418,18 @@ function renderAdmin(){
  var h='<div class="tb-alayout"><aside class="tb-aside">'
  +'<div class="tb-abrand"><span class="lg"><img src="'+esc(logoSrc())+'" alt="Tourbuzz BD"></span>'
  +'<span><b>Tourbuzz BD</b><small>ADMIN PANEL</small></span></div>'
- +'<div class="tb-auser"><span class="av">'+esc((adminUser.name||'A').trim().charAt(0))+'</span>'
- +'<span class="who"><b>'+esc(adminUser.name)+'</b><span class="tb-role '+adminUser.role+'">'+esc(ROLELABEL[adminUser.role])+'</span></span></div>'
+ +'<button type="button" class="tb-auser" data-act="atab" data-a="profile" title="আমার প্রোফাইল">'
+ +'<span class="av">'+esc((adminUser.name||'A').trim().charAt(0))+'</span>'
+ +'<span class="who"><b>'+esc(adminUser.name)+'</b>'
+ +'<span class="tb-role '+adminUser.role+'">'+esc(ROLELABEL[adminUser.role])+'</span>'
+ +'<span class="contact">'+esc([adminUser.phone||'',adminUser.email||''].filter(Boolean).join(' · '))+'</span></span>'
+ +'<span class="go" aria-hidden="true">›</span></button>'
  +'<nav class="tb-anav" aria-label="Admin মেনু">'+nav+'</nav>'
  +'<div class="tb-aside-foot"><button class="out" data-act="adminLogout">লগআউট</button></div></aside>'
  +'<div class="tb-amain"><div class="tb-atopbar"><div><h2>'+cur[1]+'</h2>'
- +'<small>'+esc(adminUser.name)+' · '+esc(ROLELABEL[adminUser.role])+'</small></div></div>'
+ +'<small>'+esc(adminUser.name)+' · '+esc(ROLELABEL[adminUser.role])+'</small></div>'
+ +(atab==='profile'?'':'<div class="acts"><button class="tb-btn ghost small" data-act="atab" data-a="profile">আমার প্রোফাইল</button></div>')
+ +'</div>'
  +'<div class="tb-acontent"><div class="tb-anote">মনে রাখবেন: এই ডেটা আপাতত এই ব্রাউজারেই থাকে। সার্ভার/ডেটাবেস যুক্ত হলে সবার জন্য স্থায়ী হবে। নিয়মিত ব্যাকআপ নামিয়ে রাখুন।</div>';
  if(atab==='dash'){
   var rev=db.bookings.filter(function(b){return b.status==='Confirmed'}).reduce(function(s,b){return s+(+b.total||0)},0);
@@ -3247,8 +3476,8 @@ function renderAdmin(){
  else if(atab==='social'){h+=socialAdmin()}
  else if(atab==='bookings'){
   h+='<div class="tb-row" style="max-width:300px;margin-bottom:14px"><button class="tb-btn ghost small" data-act="csv">বুকিং CSV নামান</button></div>'
-  +(db.bookings.length?'<table class="tb-table"><tr><th>আইডি</th><th>প্যাকেজ / তারিখ</th><th>কাস্টমার</th><th>টাকা</th><th>পেমেন্ট</th><th>অবস্থা</th></tr>'
-   +db.bookings.map(function(b,i){return '<tr><td><b>'+esc(b.id)+'</b></td><td>'+esc(b.pkg)+'<br>'+esc(b.dateText||b.date)+'<br>'+b.adults+' জন'+(b.kids?' + '+b.kids+' শিশু':'')+' · '+esc(b.room||'')+'</td><td>'+esc(b.name)+'<br><a href="https://wa.me/88'+esc(b.phone)+'" target="_blank" rel="noopener">'+esc(b.phone)+'</a>'+(b.note?'<br>'+esc(b.note):'')+'</td><td>মোট '+tk(b.total)+'<br>অগ্রিম '+tk(b.advance)+'</td><td>'+esc(b.method||'')+(b.trx?'<br>TrxID: <b>'+esc(b.trx)+'</b>':'')+'<br>'+esc(b.payment)+'<br><button class="tb-btn ghost small" data-act="payVerify" data-a="'+i+'">পেমেন্ট যাচাই হয়েছে</button></td><td><select data-change="bkStatus" data-a="'+i+'">'+['Pending','Confirmed','Cancelled','Completed'].map(function(s){return '<option'+(b.status===s?' selected':'')+'>'+s+'</option>'}).join('')+'</select><br><button class="tb-btn small" style="background:#b3261e;border-color:#b3261e;margin-top:8px" data-act="delList" data-a="bookings" data-b="'+i+'">মুছুন</button></td></tr>'}).join('')+'</table>':'<div class="tb-empty">এখনো বুকিং নেই।'+(orderDest()==='admin'?' কাস্টমার ফর্ম পূরণ করলেই বুকিং এখানে জমা হবে।':' কাস্টমারের বুকিং WhatsApp-এ আসে।')+'</div>')}
+  +(db.bookings.length?'<table class="tb-table"><tr><th>আইডি</th><th>প্যাকেজ / তারিখ</th><th>কাস্টমার</th><th>টাকা</th><th>পেমেন্ট</th><th>অবস্থা</th><th>দায়িত্বে</th></tr>'
+   +db.bookings.map(function(b,i){return '<tr><td><b>'+esc(b.id)+'</b></td><td>'+esc(b.pkg)+'<br>'+esc(b.dateText||b.date)+'<br>'+b.adults+' জন'+(b.kids?' + '+b.kids+' শিশু':'')+' · '+esc(b.room||'')+'</td><td>'+esc(b.name)+'<br><a href="https://wa.me/88'+esc(b.phone)+'" target="_blank" rel="noopener">'+esc(b.phone)+'</a>'+(b.note?'<br>'+esc(b.note):'')+'</td><td>মোট '+tk(b.total)+'<br>অগ্রিম '+tk(b.advance)+'</td><td>'+esc(b.method||'')+(b.trx?'<br>TrxID: <b>'+esc(b.trx)+'</b>':'')+'<br>'+esc(b.payment)+'<br><button class="tb-btn ghost small" data-act="payVerify" data-a="'+i+'">পেমেন্ট যাচাই হয়েছে</button></td><td><select data-change="bkStatus" data-a="'+i+'">'+['Pending','Confirmed','Cancelled','Completed'].map(function(s){return '<option'+(b.status===s?' selected':'')+'>'+s+'</option>'}).join('')+'</select><br><button class="tb-btn small" style="background:#b3261e;border-color:#b3261e;margin-top:8px" data-act="delList" data-a="bookings" data-b="'+i+'">মুছুন</button></td><td>'+assignSelect('bookings',i,b)+'</td></tr>'}).join('')+'</table>':'<div class="tb-empty">এখনো বুকিং নেই।'+(orderDest()==='admin'?' কাস্টমার ফর্ম পূরণ করলেই বুকিং এখানে জমা হবে।':' কাস্টমারের বুকিং WhatsApp-এ আসে।')+'</div>')}
  else if(atab==='customers'){
   h+=db.users.length?'<table class="tb-table"><tr><th>নাম</th><th>মোবাইল / Gmail</th><th>বুকিং</th><th></th></tr>'+db.users.map(function(u,i){return '<tr><td>'+esc(u.name)+'</td><td>'+(u.phone?'<a href="https://wa.me/88'+esc(u.phone)+'" target="_blank" rel="noopener">'+esc(u.phone)+'</a>':'')+(u.email?'<br>'+esc(u.email):'')+'</td><td>'+db.bookings.filter(function(b){return b.phone===u.phone}).length+'</td><td><button class="tb-btn small" style="background:#b3261e;border-color:#b3261e" data-act="delList" data-a="users" data-b="'+i+'">মুছুন</button></td></tr>'}).join('')+'</table>':'<div class="tb-empty">এখনো কাস্টমার নেই।</div>'}
  else if(atab==='gallery'){
@@ -3267,13 +3496,16 @@ function renderAdmin(){
  else if(atab==='reviews'){
   h+=db.reviews.length?db.reviews.map(function(r,i){return '<div class="tb-panel" style="margin-bottom:12px"><b>'+esc(r.name)+'</b> · '+'★'.repeat(r.stars)+' · '+esc(r.tour||'')+' · <b>'+esc(r.status)+'</b><p>'+esc(r.text)+'</p><div class="tb-row" style="max-width:360px"><button class="tb-btn small" data-act="rv" data-a="'+i+'" data-b="approved">প্রকাশ করুন</button><button class="tb-btn ghost small" data-act="rv" data-a="'+i+'" data-b="rejected">লুকান</button><button class="tb-btn small" style="background:#b3261e;border-color:#b3261e" data-act="delList" data-a="reviews" data-b="'+i+'">মুছুন</button></div></div>'}).join(''):'<div class="tb-empty">কোনো রিভিউ আসেনি।</div>'}
  else if(atab==='requests'){
-  h+='<h3>কাস্টম ট্যুরের অনুরোধ</h3>'+((db.planner||[]).length?(db.planner).map(function(r,i){return '<div class="tb-panel" style="margin-bottom:12px"><b>'+esc(r.id)+'</b> · '+esc(r.dest)+' · <b>'+esc(r.status)+'</b><p style="white-space:pre-line">'+esc(r.text)+'</p><div class="tb-row" style="max-width:520px"><a class="tb-btn small" target="_blank" rel="noopener" href="https://wa.me/88'+esc(r.phone)+'">WhatsApp-এ উত্তর পাঠান</a><button class="tb-btn ghost small" data-act="reqDone" data-a="'+i+'">সম্পন্ন</button><button class="tb-btn small" style="background:#b3261e;border-color:#b3261e" data-act="delList" data-a="planner" data-b="'+i+'">মুছুন</button></div></div>'}).join(''):'<div class="tb-empty">কাস্টম ট্যুরের অনুরোধ নেই।</div>');
-  h+='<h3 style="margin-top:26px">সাপোর্ট টিকিট</h3>'+(db.tickets.length?db.tickets.map(function(t,i){return '<div class="tb-panel" style="margin-bottom:12px"><b>'+esc(t.id)+'</b> · '+esc(t.sub)+' · <b>'+esc(t.status)+'</b><p>'+esc(t.name)+' · '+esc(t.phone)+'<br>'+esc(t.text)+'</p><div class="tb-row" style="max-width:460px"><a class="tb-btn small" target="_blank" rel="noopener" href="https://wa.me/88'+esc(t.phone)+'">উত্তর দিন (WhatsApp)</a><button class="tb-btn ghost small" data-act="tkDone" data-a="'+i+'">বন্ধ করুন</button><button class="tb-btn small" style="background:#b3261e;border-color:#b3261e" data-act="delList" data-a="tickets" data-b="'+i+'">মুছুন</button></div></div>'}).join(''):'<div class="tb-empty">টিকিট নেই।</div>')}
+  h+='<h3>কাস্টম ট্যুরের অনুরোধ</h3>'+((db.planner||[]).length?(db.planner).map(function(r,i){return '<div class="tb-panel" style="margin-bottom:12px"><b>'+esc(r.id)+'</b> · '+esc(r.dest)+' · <b>'+esc(r.status)+'</b><p style="white-space:pre-line">'+esc(r.text)+'</p>'+assignSelect('planner',i,r)+'<div class="tb-row" style="max-width:520px;margin-top:12px"><a class="tb-btn small" target="_blank" rel="noopener" href="https://wa.me/88'+esc(r.phone)+'">WhatsApp-এ উত্তর পাঠান</a><button class="tb-btn ghost small" data-act="reqDone" data-a="'+i+'">সম্পন্ন</button><button class="tb-btn small" style="background:#b3261e;border-color:#b3261e" data-act="delList" data-a="planner" data-b="'+i+'">মুছুন</button></div></div>'}).join(''):'<div class="tb-empty">কাস্টম ট্যুরের অনুরোধ নেই।</div>');
+  h+='<h3 style="margin-top:26px">সাপোর্ট টিকিট</h3>'+(db.tickets.length?db.tickets.map(function(t,i){return '<div class="tb-panel" style="margin-bottom:12px"><b>'+esc(t.id)+'</b> · '+esc(t.sub)+' · <b>'+esc(t.status)+'</b><p>'+esc(t.name)+' · '+esc(t.phone)+'<br>'+esc(t.text)+'</p>'+assignSelect('tickets',i,t)+'<div class="tb-row" style="max-width:460px;margin-top:12px"><a class="tb-btn small" target="_blank" rel="noopener" href="https://wa.me/88'+esc(t.phone)+'">উত্তর দিন (WhatsApp)</a><button class="tb-btn ghost small" data-act="tkDone" data-a="'+i+'">বন্ধ করুন</button><button class="tb-btn small" style="background:#b3261e;border-color:#b3261e" data-act="delList" data-a="tickets" data-b="'+i+'">মুছুন</button></div></div>'}).join(''):'<div class="tb-empty">টিকিট নেই।</div>')}
  else if(atab==='newsletter'){
   h+=db.newsletter.length?'<table class="tb-table"><tr><th>নাম</th><th>মোবাইল / ইমেইল</th></tr>'+db.newsletter.map(function(n,i){return '<tr><td>'+esc(n.name)+'</td><td>'+esc(n.contact)+'</td><td><button class="tb-btn small" style="background:#b3261e;border-color:#b3261e" data-act="delList" data-a="newsletter" data-b="'+i+'">মুছুন</button></td></tr>'}).join('')+'</table>':'<div class="tb-empty">কেউ সাবস্ক্রাইব করেনি এখনো।</div>'}
+ else if(atab==='profile'){h+=profileAdmin()}
+ else if(atab==='activity'){h+=activityAdmin()}
  else if(atab==='team'){h+=teamAdmin()}
  else if(atab==='settings'){
   h+=orderDestPanel();
+  h+=loginCredPanel();
   h+='<div class="tb-panel"><h3>ঘোষণা বার</h3><label>ওয়েবসাইটের ওপরে যে লেখা দেখাবে (খালি রাখলে দেখাবে না)</label><input id="s-ann" value="'+esc(db.settings.announce||'')+'" placeholder="যেমন: এই বৃহস্পতিবার সাজেক ট্যুরে সিট বাকি মাত্র ৫টি!">'
   +'<p style="color:#5b5a4e;line-height:1.7">মোবাইল, ইমেইল, অফিস আর সব সোশ্যাল লিংক উপরের “যোগাযোগ ও সোশ্যাল” ট্যাব থেকে বদলানো যায়। শিরোনাম, অফার কার্ড আর সব সেকশন “ওয়েবসাইটের লেখা ও সেকশন” ট্যাবে।</p>'
   +'<h3 style="margin-top:22px">হিরোর বড় ছবি</h3>'
@@ -3326,7 +3558,8 @@ function renderAdmin(){
     else if(kind.indexOf('heroSlide')===0){db.settings.heroImgs=db.settings.heroImgs||[];
      db.settings.heroImgs[+kind.slice(9)]=url}
     else if(kind==='gallery')db.settings.gallery=(db.settings.gallery||[]).concat(url);
-    save();try{renderAll()}catch(e){}renderAdmin()})})});
+    save();logAct(kind==='heroMain'?'হিরোর ছবি বদলেছেন':kind==='gallery'?'গ্যালারিতে ছবি যোগ করেছেন':'স্লাইডারের ছবি বদলেছেন');
+    try{renderAll()}catch(e){}renderAdmin()})})});
  var txs=$('tx-search');
  if(txs)txs.addEventListener('input',function(){
   var q=txs.value.trim();
@@ -3347,12 +3580,12 @@ function renderAdmin(){
     var cv=document.createElement('canvas');
     cv.width=Math.max(1,Math.round(im.width*scale));cv.height=Math.max(1,Math.round(im.height*scale));
     cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
-    db.settings.logo=cv.toDataURL('image/png');save();
+    db.settings.logo=cv.toDataURL('image/png');save();logAct('লোগো বদলেছেন');
     try{renderAll()}catch(e){}renderAdmin()};
    im.src=r.result};
   r.readAsDataURL(file)});
  var imp=$('s-import');
- if(imp)imp.addEventListener('change',function(){var f=imp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d.packages)throw 0;db=d;save();renderAll();renderAdmin()}catch(e){$('s-ierr').textContent='ফাইলটি ঠিক ব্যাকআপ নয়।'}};r.readAsText(f)})}
+ if(imp)imp.addEventListener('change',function(){var f=imp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d.packages)throw 0;db=d;save();logAct('ব্যাকআপ ইমপোর্ট করেছেন');renderAll();renderAdmin()}catch(e){$('s-ierr').textContent='ফাইলটি ঠিক ব্যাকআপ নয়।'}};r.readAsText(f)})}
 function download(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'application/json'}));a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}
 var API={
 go:go,goHome:goHome,galSet:galSet,galMove:galMove,
@@ -3424,23 +3657,76 @@ login:function(){
  if(next){$('tb-modal').classList.remove('open');document.body.style.overflow='';next()}else account()},
 logout:function(){db.session=null;save();closeModal()},
 adminLogin:function(){if(!$('adm-pass'))return;
- var ident=($('adm-id')?$('adm-id').value:'').trim(),pass=$('adm-pass').value;
+ var ident=bnDigits($('adm-id')?$('adm-id').value:'').trim();
+ var pass=normPass($('adm-pass').value);
  var isMail=ident.indexOf('@')>-1;
- var u=db.settings.adminUsers.filter(function(x){
+ var u=null;
+ /* default login first: old saved team data in this browser must not lock
+    the Admin out (until the login is changed from inside Admin) */
+ var defaultId=isMail?normEmail(ident)===DEFAULT_ADMIN.email
+                     :normPhone(ident)===DEFAULT_ADMIN.phone;
+ var users=Array.isArray(db.settings.adminUsers)?db.settings.adminUsers:[];
+ function idMatch(x){if(!x||typeof x!=='object')return false;
   return isMail?normEmail(x.email)===normEmail(ident)
-               :(normPhone(x.phone)&&normPhone(x.phone)===normPhone(ident))})[0];
- if(u&&pass&&pass===String(u.pass||u.pin||'')){
-  adminOn=true;adminUser=u;atab='dash';editing=null;__lastAtab=null;renderAdmin();window.scrollTo(0,0)}
- else $('adm-err').textContent='মোবাইল/Gmail অথবা পাসওয়ার্ড ভুল। ঠিক করে আবার চেষ্টা করুন।'},
-adminLogout:function(){adminOn=false;adminUser=null;editing=null;__lastAtab=null;
+               :(normPhone(x.phone)&&normPhone(x.phone)===normPhone(ident))}
+ var idMatches=users.filter(idMatch);
+ if(idMatches.length&&idMatches.every(function(x){return x.disabled})){
+  if($('adm-err'))$('adm-err').textContent='এই অ্যাকাউন্ট বন্ধ করা আছে। প্রধান অ্যাডমিনের সঙ্গে যোগাযোগ করুন।';
+  return}
+ if(!db.settings.adminCredChanged&&defaultId&&pass.replace(/\s+/g,'')===DEFAULT_ADMIN.pass)
+  u=defaultAdminUser();
+ if(u&&u.disabled)u=null;
+ if(!u&&pass)
+  u=users.filter(function(x){return idMatch(x)&&!x.disabled
+   &&normPass(x.pass!=null?x.pass:(x.pin||''))===pass})[0]||null;
+ if(u){
+  adminOn=true;adminUser=u;atab='dash';editing=null;__lastAtab=null;
+  logAct('লগইন করেছেন');renderAdmin();window.scrollTo(0,0)}
+ else if($('adm-err'))$('adm-err').textContent='মোবাইল/Gmail অথবা পাসওয়ার্ড ভুল। ঠিক করে আবার চেষ্টা করুন।'},
+adminLogout:function(){logAct('লগআউট করেছেন');adminOn=false;adminUser=null;editing=null;__lastAtab=null;
  try{renderAll()}catch(x){}
  if(current.t==='admin')goBack();else goHome()},
+loginCredSave:function(){if(!adminUser)return;
+ var msg=$('lc-msg');
+ function err(t){if(msg)msg.textContent=t}
+ var phone=normPhone($('lc-phone').value),email=normEmail($('lc-email').value);
+ var cur=normPass($('lc-cur').value),np=normPass($('lc-new').value),np2=normPass($('lc-new2').value);
+ var users=Array.isArray(db.settings.adminUsers)?db.settings.adminUsers:[];
+ var u=users.filter(function(x){return x&&x.id===adminUser.id})[0]||adminUser;
+ var stored=normPass(u.pass!=null?u.pass:(u.pin||''));
+ var curOk=!!cur&&cur===stored;
+ var defaultOk=!db.settings.adminCredChanged&&u.role==='owner'
+  &&cur.replace(/\s+/g,'')===DEFAULT_ADMIN.pass;
+ if(!curOk&&!defaultOk){err('বর্তমান পাসওয়ার্ড ঠিক নয়।');return}
+ if(phone&&!phoneOk(phone)){err('সঠিক মোবাইল নম্বর দিন (01XXXXXXXXX)।');return}
+ if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err('সঠিক Gmail দিন।');return}
+ if(!phone&&!email){err('লগইনের জন্য মোবাইল নম্বর অথবা Gmail — অন্তত একটা থাকতেই হবে।');return}
+ if(np&&np.length<4){err('নতুন পাসওয়ার্ড কমপক্ষে ৪ অক্ষরের দিন।');return}
+ if(np!==np2){err('নতুন পাসওয়ার্ড দুইবার একই লিখুন।');return}
+ if(users.some(function(x){return x&&x.id!==u.id&&
+   ((phone&&normPhone(x.phone)===phone)||(email&&normEmail(x.email)===email))})){
+  err('এই মোবাইল/Gmail অন্য একজন ব্যবহার করছেন — আলাদা দিন।');return}
+ u.phone=phone;u.email=email;
+ if(np)u.pass=np;else if(defaultOk&&!curOk)u.pass=DEFAULT_ADMIN.pass;
+ delete u.pin;
+ if(u.role==='owner')
+  db.settings.adminCredChanged=!(phone===DEFAULT_ADMIN.phone
+   &&email===DEFAULT_ADMIN.email&&normPass(u.pass)===DEFAULT_ADMIN.pass);
+ adminUser=u;save();logAct('নিজের লগইন তথ্য বদলেছেন',
+  [phone,email].filter(Boolean).join(' · ')+(np?' · পাসওয়ার্ড বদলানো হয়েছে':''));
+ renderAdmin();
+ if($('lc-phone'))$('lc-phone').value=phone;
+ if($('lc-email'))$('lc-email').value=email;
+ ['lc-cur','lc-new','lc-new2'].forEach(function(id){var e=$(id);if(e)e.value=''});
+ var m2=$('lc-msg');
+ if(m2)m2.innerHTML='<span class="tb-ok">লগইন তথ্য সেভ হয়েছে। পরেরবার নতুন নম্বর/Gmail আর পাসওয়ার্ড দিয়ে লগইন করুন।</span>'},
 eye:function(id,el){var e=$(id);if(!e)return;
  var show=e.type==='password';e.type=show?'text':'password';
  if(el)el.classList.toggle('showing',show);e.focus()},
 orderDestSet:function(v){if(!can('settings'))return;
  if(['whatsapp','admin','both'].indexOf(v)<0)return;
  db.settings.orderDest=v;save();try{applySite()}catch(e){}
+ logAct('অর্ডার কোথায় যাবে বদলেছেন',v==='admin'?'শুধু Admin প্যানেল':v==='both'?'WhatsApp + Admin প্যানেল':'WhatsApp');
  var m=$('od-msg');
  if(m)m.innerHTML='<span class="tb-ok">চালু হয়ে গেছে — এখন অর্ডার '+(v==='admin'?'শুধু Admin প্যানেলে জমা হবে।':v==='both'?'Admin প্যানেল আর WhatsApp দুটোতেই যাবে।':'WhatsApp-এ যাবে।')+'</span>'},
 loginToggle:function(el){if(!can('settings'))return;
@@ -3457,7 +3743,7 @@ rolePreset:function(prefix,role){
 teamAdd:function(){if(!can('team'))return;
  var name=$('tm-name').value.trim(),role=$('tm-role').value;
  var phone=normPhone($('tm-phone').value),email=normEmail($('tm-email').value);
- var pass=$('tm-pass').value,msg=$('tm-msg');
+ var pass=normPass($('tm-pass').value),msg=$('tm-msg');
  if(!name){msg.textContent='নাম লিখুন।';return}
  if(phone&&!phoneOk(phone)){msg.textContent='সঠিক মোবাইল নম্বর দিন (01XXXXXXXXX)।';return}
  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent='সঠিক Gmail দিন।';return}
@@ -3468,14 +3754,16 @@ teamAdd:function(){if(!can('team'))return;
   msg.textContent='এই মোবাইল/Gmail দিয়ে আগেই একজন আছে — আলাদা দিন।';return}
  db.settings.adminUsers.push({id:'u'+Date.now(),name:name,role:role,phone:phone,email:email,
   pass:pass,perms:role==='owner'?ALLPERMS.slice():readPerms('tm')});
- save();renderAdmin();
+ save();logAct('নতুন টিম মেম্বার যোগ করেছেন',name+' · '+(ROLELABEL[role]||role));
+ renderAdmin();
  var m2=$('tm-msg2');if(m2)m2.innerHTML='<span class="tb-ok">'+esc(name)+' যোগ হয়েছে।</span>'},
 teamSave:function(id){if(!can('team'))return;
  var u=db.settings.adminUsers.filter(function(x){return x.id===id})[0];if(!u)return;
  var msg=$('tm-msg2');
  var name=$('up-name-'+id).value.trim(),role=$('up-role-'+id).value;
  var phone=normPhone($('up-phone-'+id).value),email=normEmail($('up-email-'+id).value);
- var pass=$('up-pass-'+id).value;
+ var pass=normPass($('up-pass-'+id).value);
+ var credBefore={phone:normPhone(u.phone),email:normEmail(u.email)};
  if(!name){if(msg)msg.textContent='নাম লিখুন।';return}
  if(phone&&!phoneOk(phone)){if(msg)msg.textContent='সঠিক মোবাইল নম্বর দিন (01XXXXXXXXX)।';return}
  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){if(msg)msg.textContent='সঠিক Gmail দিন।';return}
@@ -3493,22 +3781,46 @@ teamSave:function(id){if(!can('team'))return;
  u.name=name;u.role=role;u.phone=phone;u.email=email;u.perms=perms;
  if(pass)u.pass=pass;
  delete u.pin;
- save();renderAdmin();
+ if(role==='owner'&&(pass||phone!==credBefore.phone||email!==credBefore.email))
+  db.settings.adminCredChanged=!(phone===DEFAULT_ADMIN.phone
+   &&email===DEFAULT_ADMIN.email&&normPass(u.pass)===DEFAULT_ADMIN.pass);
+ save();logAct('টিম মেম্বারের রোল/অনুমতি/লগইন বদলেছেন',
+  u.name+' · '+(ROLELABEL[role]||role)+(pass?' · পাসওয়ার্ড রিসেট করা হয়েছে':''));
+ renderAdmin();
  var m2=$('tm-msg2');if(m2)m2.innerHTML='<span class="tb-ok">'+esc(u.name)+'-এর রোল, অনুমতি ও লগইন সেভ হয়েছে।</span>'},
 teamRole:function(id,role){if(!can('team'))return;
  var u=db.settings.adminUsers.filter(function(x){return x.id===id})[0];if(!u)return;
  var owners=db.settings.adminUsers.filter(function(x){return x.role==='owner'});
  if(u.role==='owner'&&role!=='owner'&&owners.length<2){
   renderAdmin();var m=$('tm-msg2');if(m)m.textContent='কমপক্ষে একজন প্রধান অ্যাডমিন থাকতেই হবে।';return}
- u.role=role;u.perms=(ROLEPERMS[role]||ROLEPERMS.staff).slice();save();renderAdmin()},
+ u.role=role;u.perms=(ROLEPERMS[role]||ROLEPERMS.staff).slice();save();
+ logAct('টিম মেম্বারের রোল বদলেছেন',u.name+' · '+(ROLELABEL[role]||role));renderAdmin()},
+teamToggle:function(id){if(!can('team'))return;
+ var u=memberById(id);if(!u)return;
+ var msg=$('tm-msg2');
+ if(adminUser&&id===adminUser.id){
+  if(msg)msg.textContent='নিজের অ্যাকাউন্ট বন্ধ করা যাবে না।';return}
+ if(!u.disabled&&u.role==='owner'
+  &&db.settings.adminUsers.filter(function(x){return x.role==='owner'&&!x.disabled}).length<2){
+  if(msg)msg.textContent='শেষ প্রধান অ্যাডমিনের অ্যাকাউন্ট বন্ধ করা যাবে না।';return}
+ u.disabled=!u.disabled;save();
+ logAct(u.disabled?'টিম অ্যাকাউন্ট বন্ধ করেছেন':'টিম অ্যাকাউন্ট চালু করেছেন',u.name);
+ renderAdmin();
+ var m2=$('tm-msg2');
+ if(m2)m2.innerHTML='<span class="tb-ok">'+esc(u.name)+'-এর অ্যাকাউন্ট '
+  +(u.disabled?'বন্ধ করা হয়েছে — এখন লগইন করতে পারবে না।':'চালু করা হয়েছে — এখন লগইন করতে পারবে।')+'</span>'},
 teamDel:function(id,el){if(!can('team')||!can('delete'))return;
- if(adminUser&&id===adminUser.id)return;
+ if(adminUser&&id===adminUser.id){
+  var m0=$('tm-msg2');if(m0)m0.textContent='নিজের অ্যাকাউন্ট মুছা যাবে না।';return}
  if(el&&!el.dataset.arm){el.dataset.arm='1';el.textContent='নিশ্চিত? আবার চাপুন';
   setTimeout(function(){if(el.isConnected){delete el.dataset.arm;el.textContent='মুছুন'}},3500);return}
  var u=db.settings.adminUsers.filter(function(x){return x.id===id})[0];
- if(u&&u.role==='owner'&&db.settings.adminUsers.filter(function(x){return x.role==='owner'}).length<2)return;
+ if(u&&u.role==='owner'&&db.settings.adminUsers.filter(function(x){return x.role==='owner'}).length<2){
+  var m1=$('tm-msg2');if(m1)m1.textContent='শেষ প্রধান অ্যাডমিনের অ্যাকাউন্ট মুছা যাবে না।';return}
+ if(u&&(normPhone(u.phone)===DEFAULT_ADMIN.phone||normEmail(u.email)===DEFAULT_ADMIN.email))
+  db.settings.adminCredChanged=true;
  db.settings.adminUsers=db.settings.adminUsers.filter(function(x){return x.id!==id});
- save();renderAdmin()},
+ save();logAct('টিম অ্যাকাউন্ট মুছেছেন',u?u.name:'');renderAdmin()},
 galEdit:function(tab,i){if(!can(tab)&&!can('gallery'))return;atab=tab;
  editing=JSON.parse(JSON.stringify(db[tab][i]));editing._i=i;renderAdmin();topScroll()},
 galView:function(i){var g=(window.__tbGal||[])[+i];if(!g)return;
@@ -3524,7 +3836,9 @@ adminCancel:function(){editing=null;renderAdmin()},
 adminDel:function(i,el){if(!can('delete'))return;
  if(el&&!el.dataset.arm){el.dataset.arm='1';el.textContent='নিশ্চিত? আবার চাপুন';
   setTimeout(function(){if(el.isConnected){delete el.dataset.arm;el.textContent='মুছুন'}},3500);return}
- db[atab].splice(i,1);editing=null;save();try{renderAll()}catch(e){}renderAdmin()},
+ var gone=db[atab][i];db[atab].splice(i,1);editing=null;save();
+ logAct('আইটেম মুছেছেন',tabLabel(atab)+(gone?' · '+(gone.name||gone.title||gone.code||gone.q||'') :''));
+ try{renderAll()}catch(e){}renderAdmin()},
 itemToggle:function(i,el){if(!can(atab))return;var x=db[atab][i];if(!x)return;x.hidden=!x.hidden;save();
  try{renderAll()}catch(e){}
  if(el){flipToggle(el,!x.hidden);var tr=el.closest('tr');if(tr)tr.classList.toggle('tb-row-hidden',!!x.hidden)}},
@@ -3538,10 +3852,12 @@ socToggle:function(k,el){if(!can('social'))return;var x=db.settings.social[k]=db
 delList:function(list,i,el){if(!can('delete'))return;
  if(el&&!el.dataset.arm){el.dataset.arm='1';el.textContent='নিশ্চিত? আবার চাপুন';
   setTimeout(function(){if(el.isConnected){delete el.dataset.arm;el.textContent='মুছুন'}},3500);return}
- if(db[list])db[list].splice(i,1);save();try{renderAll()}catch(e){}renderAdmin()},
+ var gone2=db[list]&&db[list][i];if(db[list])db[list].splice(i,1);save();
+ logAct('তালিকা থেকে মুছেছেন',list+(gone2&&gone2.id?' · '+gone2.id:''));
+ try{renderAll()}catch(e){}renderAdmin()},
 galDel:function(i,el){if(!can('delete'))return;
  if(el&&!el.dataset.arm){el.dataset.arm='1';el.textContent='নিশ্চিত? আবার চাপুন';return}
- (db.settings.gallery||[]).splice(i,1);save();renderAdmin()},
+ (db.settings.gallery||[]).splice(i,1);save();logAct('গ্যালারির ছবি মুছেছেন');renderAdmin()},
 saveSite:function(){if(!can('site'))return;
  document.querySelectorAll('[data-tx]').forEach(function(e){
   var k=e.getAttribute('data-tx');
@@ -3561,7 +3877,7 @@ visitorReset:function(el){if(!can('site'))return;
   setTimeout(function(){if(el.isConnected){delete el.dataset.arm;el.textContent='কাউন্টার শূন্য থেকে শুরু করুন'}},3500);return}
  db.settings.visitorEpoch='-'+Date.now().toString(36);db.settings.visitorBase=0;
  try{localStorage.setItem('tb_local_visits',0);sessionStorage.removeItem('tb_counted')}catch(e){}
- VISITORS=null;save();countVisitors();try{applySite()}catch(e){}renderAdmin()},
+ VISITORS=null;save();logAct('ভিজিটর কাউন্টার শূন্য করেছেন');countVisitors();try{applySite()}catch(e){}renderAdmin()},
 saveSocial:function(){if(!can('social'))return;
  db.settings.contact={phone:$('c-phone').value.trim(),email:$('c-email').value.trim(),office:$('c-office').value.trim()};
  document.querySelectorAll('[data-soc]').forEach(function(e){
@@ -3586,16 +3902,29 @@ adminSave:function(){if(!can(atab))return;
  var galWasEmpty=!(obj.gal&&obj.gal.length);
  if(atab==='destinations'&&galWasEmpty)obj.gal=[obj.img];
  if(!(obj.name||obj.title||obj.code||obj.q)){$('af-err').textContent='নাম/শিরোনাম/প্রশ্ন অবশ্যই দিন।';return}
- function done(){if(!editing)db[atab].unshift(obj);editing=null;save();
+ var saveTab=atab,wasEditing=!!editing;
+ function done(){if(!editing)db[saveTab].unshift(obj);editing=null;save();
+  logAct(wasEditing?'কনটেন্ট এডিট করে সেভ করেছেন':'নতুন কনটেন্ট যোগ করেছেন',
+   tabLabel(saveTab)+' · '+(obj.name||obj.title||obj.code||obj.q||''));
   try{renderAll()}catch(e){}renderAdmin()}
  var file=$('af-file');
  if(file&&file.files&&file.files[0])shrinkImg(file.files[0],1400,function(url){
   obj.img=url;if(atab==='destinations'&&galWasEmpty)obj.gal=[url];done()});
  else done()},
-bkStatus:function(i,v){if(!can('bookings'))return;db.bookings[i].status=v;save()},
+bkStatus:function(i,v){if(!can('bookings')||!db.bookings[i])return;
+ db.bookings[i].status=v;save();
+ logAct('বুকিংয়ের অবস্থা বদলেছেন',(db.bookings[i].id||'')+' · '+v)},
+assign:function(list,i,userId){if(!can('team'))return;
+ if(['bookings','planner','tickets'].indexOf(list)<0)return;
+ var item=(db[list]||[])[i];if(!item)return;
+ var m=memberById(userId);
+ item.assignedTo=m?m.id:'';item.assignedName=m?m.name:'';
+ save();logAct(m?'কাজ অ্যাসাইন করেছেন':'কাজের অ্যাসাইন তুলে দিয়েছেন',
+  assignKindLabel(list)+' '+(item.id||'')+(m?' → '+m.name:''));
+ renderAdmin()},
 payVerify:function(i){if(!can('bookings'))return;db.bookings[i].payment='Verified';if(db.bookings[i].status==='Pending')db.bookings[i].status='Confirmed';save();renderAdmin()},
 rv:function(i,s){if(!can('reviews'))return;db.reviews[i].status=s;save();renderAdmin()},
-galAdd:function(){if(!can('gallery'))return;var u=$('g-url').value.trim();if(!u)return;db.settings.gallery=(db.settings.gallery||[]).concat(u);save();renderAdmin()},
+galAdd:function(){if(!can('gallery'))return;var u=$('g-url').value.trim();if(!u)return;db.settings.gallery=(db.settings.gallery||[]).concat(u);save();logAct('গ্যালারিতে ছবি যোগ করেছেন');renderAdmin()},
 mapPreview:function(){
  var g=function(id){var e=$(id);return e?e.value.trim():''};
  var raw=g('af-map')||g('af-q'),place=g('af-place')||g('af-dest')||g('af-name');
@@ -3660,10 +3989,12 @@ document.addEventListener('click',function(e){
  else if(act==='loginToggle')API.loginToggle(el);
    else if(act==='adminLogin')API.adminLogin();
    else if(act==='adminLogout')API.adminLogout();
+   else if(act==='loginCredSave')API.loginCredSave();
    else if(act==='teamAdd')API.teamAdd();
    else if(act==='teamSave')API.teamSave(a);
    else if(act==='eye')API.eye(a,el);
    else if(act==='teamDel')API.teamDel(a,el);
+   else if(act==='teamToggle')API.teamToggle(a);
    else if(act==='galEdit')API.galEdit(a,+b);
    else if(act==='galView')API.galView(a);
    else if(act==='adminClose')API.adminClose();
@@ -3691,6 +4022,7 @@ document.addEventListener('click',function(e){
    else if(act==='tkDone')API.tkDone(+a);
    else if(act==='saveSettings')API.saveSettings();
    else if(act==='exportJson')API.exportJson();
+   if(adminUser)logAdminAct(act,a,b);
    return;
   }
   var link=up(t,function(x){return x.tagName==='A'&&/^#/.test(x.getAttribute('href')||'')});
@@ -3718,6 +4050,7 @@ document.addEventListener('change',function(e){
  if(el&&el.getAttribute&&el.getAttribute('data-change')==='bkStatus')API.bkStatus(+el.getAttribute('data-a'),el.value);
  if(el&&el.getAttribute&&el.getAttribute('data-change')==='teamRole')API.teamRole(el.getAttribute('data-a'),el.value);
  if(el&&el.getAttribute&&el.getAttribute('data-change')==='orderDest')API.orderDestSet(el.value);
+ if(el&&el.getAttribute&&el.getAttribute('data-change')==='assign')API.assign(el.getAttribute('data-a'),+el.getAttribute('data-b'),el.value);
  if(el&&el.getAttribute&&el.getAttribute('data-change')==='tmRole')API.rolePreset('tm',el.value);
  if(el&&el.getAttribute&&el.getAttribute('data-change')==='upRole')API.rolePreset('up-'+el.getAttribute('data-a'),el.value);
 });

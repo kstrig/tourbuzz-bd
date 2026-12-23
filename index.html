@@ -1152,6 +1152,134 @@ html[data-theme] .tb-admin .tb-table th{background:var(--th-soft,#F1EBDA);color:
 @media(max-width:420px){.tb-perm-grid{grid-template-columns:1fr}}
 </style>
 <style>
+/* ===== CRM হিসাব-নিকাশ (Boss, 2026-12-23) — Tourbuzz theme, all devices ===== */
+.tb-crm{display:flex;flex-direction:column;gap:16px;min-width:0}
+.tb-crm *{box-sizing:border-box;min-width:0}
+.tb-crm .tb-panel{margin:0}
+.tb-crm h3{margin:0 0 4px}
+.tb-crm .sub{color:var(--th-muted,#77725f);font-size:14px;line-height:1.65;margin:0 0 14px}
+.tb-crm-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.tb-crm-grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tb-crm-card{background:var(--th-surface,#FFFDF7);border:1px solid var(--th-border,#e3d7ba);border-radius:18px;padding:16px;box-shadow:0 6px 18px rgba(20,35,28,.05)}
+.tb-crm-card .ic{width:40px;height:40px;border-radius:12px;background:var(--th-soft,#EFE6D2);color:var(--th-primary,#164734);display:flex;align-items:center;justify-content:center;margin-bottom:9px}
+.tb-crm-card .ic svg{width:21px;height:21px}
+.tb-crm-card .lb{color:var(--th-muted,#77725f);font-size:14px;font-weight:700;line-height:1.5}
+.tb-crm-card .vl{font-size:clamp(21px,3.4vw,27px);font-weight:800;color:var(--th-primary,#164734);line-height:1.25;overflow-wrap:anywhere}
+.tb-crm-card .vl.txt{font-size:clamp(16px,2.6vw,19px);line-height:1.45}
+.tb-crm-card .nt{color:var(--th-muted,#77725f);font-size:13px;line-height:1.6;margin-top:3px}
+.tb-chip{display:inline-flex;align-items:center;gap:3px;border-radius:999px;padding:1px 10px;font-size:12.5px;font-weight:800;line-height:1.8;white-space:nowrap}
+.tb-chip.up{background:#DDF0E4;color:#14663C}
+.tb-chip.down{background:#F7DEDC;color:#9C211A}
+.tb-chip.flat{background:var(--th-soft,#F1EBDA);color:var(--th-muted,#77725f)}
+.tb-chip.gold{background:#FBF3DC;color:#8A5A00}
+html[data-theme="black"] .tb-chip.up{background:#173B28;color:#8FD8AE}
+html[data-theme="black"] .tb-chip.down{background:#43201D;color:#FFB3AB}
+html[data-theme="black"] .tb-chip.gold{background:#3A2F14;color:#E7C87E}
+.tb-crm-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.tb-cmp-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 0;border-bottom:1px dashed var(--th-border,#ece2c8)}
+.tb-cmp-row:last-child{border-bottom:0}
+.tb-cmp-row .k{flex:1 1 130px;font-weight:700;color:var(--th-ink,#17233B)}
+.tb-cmp-row .now{font-size:19px;font-weight:800;color:var(--th-primary,#164734)}
+.tb-cmp-row .was{color:var(--th-muted,#77725f);font-size:13.5px;font-weight:600}
+.tb-crm-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tb-crm-tools .sp{flex:1}
+.tb-seg{display:inline-flex;flex-wrap:wrap;gap:6px}
+.tb-seg button{border:1.5px solid var(--th-primary,#164734);background:transparent;color:var(--th-primary,#164734);border-radius:999px;padding:8px 16px;font-weight:700;font-family:inherit;font-size:14.5px;cursor:pointer;min-height:44px}
+.tb-seg button.on{background:var(--th-primary,#164734);color:var(--th-primary-ink,#fff)}
+.tb-crm-dates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:10px;align-items:end}
+.tb-crm-dates label{margin:0 0 5px}
+.tb-chart-wrap{position:relative}
+.tb-chart{width:100%;height:auto;display:block}
+.tb-chart .grid-l{stroke:var(--th-border,#e9e1d2);stroke-width:1}
+.tb-chart .axis{fill:var(--th-muted,#77725f);font-size:11px;font-weight:600}
+.tb-chart .line-a{fill:none;stroke:var(--th-primary,#164734);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2400;stroke-dashoffset:2400;animation:tb-draw 1.4s ease forwards}
+.tb-chart .line-b{fill:none;stroke:#B99A5B;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:7 6;stroke-dashoffset:0;opacity:.95}
+.tb-chart .area-a{fill:var(--th-primary,#164734);opacity:.1;animation:tb-fade 1.2s ease}
+.tb-chart .pt{cursor:pointer}
+.tb-chart .pt circle{fill:var(--th-surface,#FFFDF7);stroke-width:2.6}
+.tb-chart .pt.a circle{stroke:var(--th-primary,#164734)}
+.tb-chart .pt.b circle{stroke:#B99A5B}
+.tb-chart .pt .hit{fill:transparent;stroke:0}
+@keyframes tb-draw{to{stroke-dashoffset:0}}
+@keyframes tb-fade{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.tb-chart .line-a{animation:none;stroke-dashoffset:0}.tb-chart .area-a{animation:none}}
+.tb-tip{position:absolute;z-index:5;pointer-events:none;background:#0E3B2A;color:#FFF8E8;border-radius:12px;padding:9px 13px;font-size:13.5px;line-height:1.65;font-weight:600;box-shadow:0 12px 28px rgba(0,0,0,.28);transform:translate(-50%,calc(-100% - 12px));max-width:min(280px,86vw);display:none}
+.tb-tip.show{display:block}
+.tb-legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;font-weight:700;color:var(--th-ink,#17233B);margin:0 0 8px}
+.tb-legend i{display:inline-block;width:26px;height:0;border-top:4px solid var(--th-primary,#164734);border-radius:4px;vertical-align:middle;margin-right:7px}
+.tb-legend .b i{border-top:4px dashed #B99A5B}
+.tb-crm-table{width:100%;border-collapse:collapse;font-size:14.5px}
+.tb-crm-table th{background:var(--th-soft,#F1EBDA);color:var(--th-ink,#5B4A1E);text-align:left;padding:10px;font-size:13.5px;white-space:nowrap}
+.tb-crm-table td{border-bottom:1px solid var(--th-border,#e9e1d2);padding:10px;vertical-align:top;color:var(--th-ink,#17233B)}
+.tb-crm-table .num{text-align:right;white-space:nowrap;font-weight:700}
+.tb-crm-table th.num{text-align:right}
+.tb-crm-table .lbl{display:none}
+.tb-bar-row2{display:flex;align-items:center;gap:11px;margin:11px 0;font-size:14.5px}
+.tb-bar-row2 .nm{flex:1 1 0;min-width:0;color:var(--th-ink,#17233B);font-weight:600;line-height:1.5}
+.tb-bar-row2 .nm small{display:block;color:var(--th-muted,#77725f);font-weight:600}
+.tb-bar-row2 .track{flex:1 1 90px;height:15px;background:var(--th-soft,#F1EBDA);border-radius:8px;overflow:hidden}
+.tb-bar-row2 .track i{display:block;height:100%;background:linear-gradient(90deg,var(--th-primary,#164734),#B99A5B);border-radius:8px;animation:tb-grow 1s ease}
+@keyframes tb-grow{from{width:0}}
+@media(prefers-reduced-motion:reduce){.tb-bar-row2 .track i{animation:none}}
+.tb-bar-row2 b{white-space:nowrap;color:var(--th-primary,#164734)}
+.tb-cust{border:1px solid var(--th-border,#e3d7ba);border-radius:16px;background:var(--th-surface,#FFFDF7);margin-bottom:11px;overflow:hidden}
+.tb-cust>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:14px 16px;min-height:56px}
+.tb-cust>summary::-webkit-details-marker{display:none}
+.tb-cust .av{flex:none;width:44px;height:44px;border-radius:50%;background:var(--th-primary,#164734);color:#F3DFA8;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px}
+.tb-cust .who{flex:1 1 150px;min-width:0}
+.tb-cust .who b{display:block;color:var(--th-ink,#17233B);font-size:16px;line-height:1.4;overflow-wrap:anywhere}
+.tb-cust .who small{color:var(--th-muted,#77725f);font-weight:600;overflow-wrap:anywhere}
+.tb-cust .nums{display:flex;gap:16px;flex-wrap:wrap}
+.tb-cust .nums span{color:var(--th-muted,#77725f);font-size:12.5px;font-weight:700}
+.tb-cust .nums b{display:block;font-size:17px;color:var(--th-primary,#164734);line-height:1.25}
+.tb-seg-badge{display:inline-block;border-radius:999px;padding:1px 11px;font-size:12.5px;font-weight:800;line-height:1.8;white-space:nowrap}
+.tb-seg-badge.vip{background:#C9A45C;color:#241A05}
+.tb-seg-badge.regular{background:#DDF0E4;color:#14663C}
+.tb-seg-badge.new{background:var(--th-soft,#F1EBDA);color:var(--th-muted,#77725f)}
+html[data-theme="black"] .tb-seg-badge.regular{background:#173B28;color:#8FD8AE}
+.tb-cust .in{padding:4px 16px 16px;border-top:1px dashed var(--th-border,#ece2c8)}
+.tb-cust .hist{margin:10px 0}
+.tb-cust .hist .r{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--th-border,#ece2c8);font-size:14.5px}
+.tb-cust .hist .r:last-child{border-bottom:0}
+.tb-cust .hist .m{flex:1 1 200px;min-width:0;color:var(--th-ink,#17233B)}
+.tb-cust .hist small{display:block;color:var(--th-muted,#77725f)}
+.tb-follow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--th-border,#ece2c8)}
+.tb-follow:last-child{border-bottom:0}
+.tb-follow .m{flex:1 1 220px;min-width:0;color:var(--th-ink,#17233B)}
+.tb-follow small{display:block;color:var(--th-muted,#77725f);line-height:1.6}
+.tb-crm .tb-empty{margin:0}
+@media(max-width:1023px){
+ .tb-crm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tb-crm-cols{grid-template-columns:1fr}
+ .tb-crm-dates{grid-template-columns:1fr 1fr}
+ .tb-crm-dates .apply{grid-column:1/-1}
+ .tb-crm-dates .apply .tb-btn{width:100%}
+}
+@media(max-width:700px){
+ .tb-crm-grid.c3{grid-template-columns:1fr 1fr}
+ .tb-crm-table,.tb-crm-table tbody,.tb-crm-table tr,.tb-crm-table td{display:block;width:100%}
+ .tb-crm-table tr:first-child{display:none}
+ .tb-crm-table tr{border-bottom:1px solid var(--th-border,#e3d7ba);padding:9px 2px}
+ .tb-crm-table td{border-bottom:0;padding:4px 8px;display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+ .tb-crm-table td .lbl{display:inline;color:var(--th-muted,#77725f);font-size:13px;font-weight:700;flex:none}
+ .tb-crm-table td .val{text-align:right;overflow-wrap:anywhere}
+ .tb-crm-table .num{text-align:right}
+ .tb-cust .nums{gap:12px}
+}
+@media(max-width:430px){
+ .tb-crm-grid,.tb-crm-grid.c3{grid-template-columns:1fr 1fr;gap:10px}
+ .tb-crm-card{padding:13px}
+ .tb-crm-dates{grid-template-columns:1fr 1fr;gap:8px}
+ .tb-seg button{padding:8px 12px;font-size:14px}
+}
+@media print{
+ .tb-aside,.tb-atopbar,.tb-anote,.tb-crm .no-print,.tb-wa{display:none!important}
+ .tb-alayout{grid-template-columns:1fr!important}
+ .tb-acontent{max-width:none;padding:0}
+ .tb-crm-card,.tb-crm .tb-panel{box-shadow:none;break-inside:avoid}
+}
+</style>
+<style>
 /* ===== Black theme contrast audit (Boss, 2026-12-23) =====
    Every surface checked: hero, header, drawer, cards, forms, package and
    booking pages, footer, and the whole Admin panel. Dark text that was
@@ -2157,6 +2285,8 @@ db.settings=db.settings||{};
 /* offer card stays OFF until Admin turns it on (Boss) */
 if(!db.settings.hide)db.settings.hide={heroOffer:true};
 db.settings.text=db.settings.text||{};
+db.settings.visitLog=db.settings.visitLog||{};
+db.settings.crmNotes=db.settings.crmNotes||{};
 db.settings.contact=db.settings.contact||{};
 if(db.settings.contact.phone==null)db.settings.contact.phone='01850599232';
 if(db.settings.contact.email==null)db.settings.contact.email='mddelowarhosain227@gmail.com';
@@ -2178,7 +2308,7 @@ if(db.settings.announce)db.settings.announce=scrubLabel(db.settings.announce);
 function orderDest(){var d=db.settings.orderDest;return (d==='admin'||d==='both')?d:'whatsapp'}
 function orderToWA(){return orderDest()!=='admin'}
 function sendOrder(m){if(orderToWA())return openWA(m);return false}
-var PERMS=[['dash','ড্যাশবোর্ড'],['bookings','বুকিং'],['requests','অনুরোধ ও টিকিট'],
+var PERMS=[['dash','ড্যাশবোর্ড'],['crm','CRM হিসাব-নিকাশ'],['bookings','বুকিং'],['requests','অনুরোধ ও টিকিট'],
  ['reviews','রিভিউ'],['packages','প্যাকেজ'],['destinations','গন্তব্য'],['blog','ব্লগ'],
  ['gallery','গ্যালারি ও সব ছবি'],['faqs','প্রশ্ন-উত্তর'],['services','সার্ভিস'],
  ['cats','ভ্রমণের ধরন'],['coupons','কুপন'],['site','ওয়েবসাইটের লেখা, সেকশন ও থিম'],
@@ -2187,7 +2317,7 @@ var PERMS=[['dash','ড্যাশবোর্ড'],['bookings','বুকি�
 var ALLPERMS=PERMS.map(function(p){return p[0]});
 var ROLEPERMS={
  owner:ALLPERMS.slice(),
- manager:['dash','bookings','requests','reviews','packages','destinations','blog','gallery','faqs','services','cats','coupons','site','social','customers','newsletter'],
+ manager:['dash','crm','bookings','requests','reviews','packages','destinations','blog','gallery','faqs','services','cats','coupons','site','social','customers','newsletter'],
  staff:['dash','bookings','requests','reviews','customers','newsletter']};
 var ROLELABEL={owner:'প্রধান অ্যাডমিন',manager:'Manager · ম্যানেজার',staff:'Staff · স্টাফ'};
 if(!Array.isArray(db.settings.adminUsers)||!db.settings.adminUsers.length)
@@ -2203,6 +2333,11 @@ db.settings.adminUsers.forEach(function(u){
 if(!db.settings.adminUsers.some(function(u){return u.role==='owner'}))
  db.settings.adminUsers[0].role='owner';
 if(!Array.isArray(db.settings.activityLog))db.settings.activityLog=[];
+/* CRM tab (2026-12-23): managers who already had custom ticks get CRM once;
+   the main Admin can untick it afterwards in টিম ও রোল. */
+if(!db.settings.crmPermMigrated){db.settings.crmPermMigrated=true;
+ db.settings.adminUsers.forEach(function(u){
+  if(u.role==='manager'&&u.perms&&u.perms.length&&u.perms.indexOf('crm')<0)u.perms.splice(1,0,'crm')})}
 var adminUser=null;
 function permsOf(u){if(!u)return [];
  if(u.role==='owner')return ALLPERMS.slice();
@@ -2575,6 +2710,14 @@ function paintVisitors(){
  el.textContent=document.documentElement.lang==='en'?n.toLocaleString('en-US')
   :n.toLocaleString('en-IN').replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[+d]})}
 function countVisitors(){
+ /* daily visitor log for CRM: once per browser session, even if the
+    footer counter is hidden. Also hits the global daily counter so
+    Admin can see today's / this month's real visitor count. */
+ try{var dk=dkey(new Date()),sk='tb_day_'+(db.settings.visitorEpoch||'')+'_'+dk;
+  if(sessionStorage.getItem(sk)!=='1'){sessionStorage.setItem(sk,'1');
+   db.settings.visitLog=db.settings.visitLog||{};
+   db.settings.visitLog[dk]=(+db.settings.visitLog[dk]||0)+1;save();
+   fetch('https://abacus.jasoncameron.dev/hit/tourbuzz-bd/day'+(db.settings.visitorEpoch||'')+'-'+dk).catch(function(){})}}catch(e){}
  if(db.settings.hide&&db.settings.hide.visitors)return;
  var key='visits'+(db.settings.visitorEpoch||'');
  var counted=false;try{counted=sessionStorage.getItem('tb_counted')===key}catch(e){}
@@ -3214,6 +3357,7 @@ var AICONS={
  team:'<circle cx="9" cy="8.5" r="3.4"/><path d="M3.5 20c1.2-3.2 3.2-4.8 5.5-4.8s4.3 1.6 5.5 4.8M16 5.4a3.4 3.4 0 0 1 0 6.2M17.8 15.5c1.5.7 2.6 2.2 3.2 4.5"/>',
  profile:'<circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.7-5 7-5s5.8 1.6 7 5"/>',
  activity:'<path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15v-4M12 15V8M16 15v-6"/>',
+ crm:'<path d="M4 19V5"/><path d="M4 19h16"/><path d="M7 15l4-5 3.5 3L19 7"/><circle cx="19" cy="7" r="1.6"/>',
  settings:'<circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>'};
 function aIcon(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(AICONS[k]||AICONS.dash)+'</svg>'}
 
@@ -3356,8 +3500,555 @@ function teamAdmin(){
  +'<div class="tb-err" id="tm-msg2"></div></div>';
  return h}
 
+/* ===== CRM হিসাব-নিকাশ (Boss, 2026-12-23) =====
+   Professional CRM for tours, adapted from the dates-shop CRM:
+   greeting, headline cards, this month vs last month, all-time totals,
+   visitors (global counter + daily counter + local log), conversion,
+   date-range + two-period comparison, animated two-line chart,
+   monthly table, best packages/destinations, recent transactions,
+   customer segments with profile + follow-up notes, CSV/print.
+   Income = Confirmed + Completed bookings. No fake numbers: every
+   figure comes from db.bookings / db.users / the visitor counters. */
+var crmFrom='',crmTo='',crmCmpFrom='',crmCmpTo='',crmMetric='income',crmSeg='all';
+var crmDaily={},crmDailyTried=false,crmVisTried=false,crmCustCache=[];
+var BNMONTH=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+function dkey(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function parseKey(k){var p=String(k||'').split('-');return new Date(+p[0]||2000,(+p[1]||1)-1,+p[2]||1)}
+function addDays(d,n){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()+n);return x}
+function monthStart(d){return new Date(d.getFullYear(),d.getMonth(),1)}
+function monthLabel(d){return BNMONTH[d.getMonth()]+' '+d.getFullYear()}
+function fmtN(n){return Number(n||0).toLocaleString('en-IN')}
+function crmInitRange(){
+ var now=new Date();
+ if(!crmFrom){crmFrom=dkey(monthStart(now));crmTo=dkey(now);
+  var pm=monthStart(addDays(monthStart(now),-1));
+  crmCmpFrom=dkey(pm);crmCmpTo=dkey(addDays(monthStart(now),-1))}}
+function bkDate(b){
+ if(b.created){var d=new Date(b.created);if(!isNaN(d))return d}
+ var m=String(b.id||'').match(/TB-(\d{4})(\d{2})(\d{2})/);
+ if(m)return new Date(+m[1],+m[2]-1,+m[3]);
+ if(b.date){var t=parseKey(b.date);if(!isNaN(t))return t}
+ return new Date(0)}
+function bkIncome(b){return (b.status==='Confirmed'||b.status==='Completed')?(+b.total||0):0}
+function custKeyOf(b){return normPhone(b.phone||'')||normEmail(b.email||'')||String(b.name||'').trim().toLowerCase()}
+function visitLog(){db.settings.visitLog=db.settings.visitLog||{};return db.settings.visitLog}
+function visitorsOn(key){
+ if(crmDaily[key]!=null)return crmDaily[key];
+ return +visitLog()[key]||0}
+function visitorsIn(from,to){
+ var s=0,d=parseKey(from),end=parseKey(to),guard=0;
+ while(d<=end&&guard++<800){s+=visitorsOn(dkey(d));d=addDays(d,1)}
+ return s}
+function rangeStats(from,to){
+ var st={income:0,advance:0,bookings:0,completed:0,cancelled:0,pending:0,confirmed:0,customers:{},visitors:visitorsIn(from,to)};
+ (db.bookings||[]).forEach(function(b){
+  var k=dkey(bkDate(b));if(k<from||k>to)return;
+  st.bookings++;st.income+=bkIncome(b);
+  if(b.status==='Completed')st.completed++;
+  else if(b.status==='Cancelled')st.cancelled++;
+  else if(b.status==='Confirmed')st.confirmed++;
+  else st.pending++;
+  if(b.status!=='Cancelled')st.advance+=(+b.advance||0);
+  var ck=custKeyOf(b);if(ck)st.customers[ck]=1});
+ st.customerCount=Object.keys(st.customers).length;
+ st.conversion=st.visitors>0?(st.bookings/st.visitors*100):null;
+ return st}
+function pctChip(cur,prev,invert){
+ if(prev===0&&cur===0)return '<span class="tb-chip flat">পরিবর্তন নেই</span>';
+ if(prev===0)return '<span class="tb-chip '+(invert?'down':'up')+'">নতুন ↑</span>';
+ var p=(cur-prev)/Math.abs(prev)*100;
+ var good=invert?p<0:p>0;
+ var cls=p===0?'flat':(good?'up':'down');
+ var arrow=p>0?'↑':(p<0?'↓':'→');
+ return '<span class="tb-chip '+cls+'">'+arrow+' '+Math.abs(p).toFixed(1)+'%</span>'}
+function crmCard(icon,label,value,note){
+ return '<div class="tb-crm-card"><span class="ic">'+aIcon(icon)+'</span>'
+ +'<div class="lb">'+label+'</div><div class="vl">'+value+'</div>'
+ +(note?'<div class="nt">'+note+'</div>':'')+'</div>'}
+function cmpRow(label,now,was,chip){
+ return '<div class="tb-cmp-row"><span class="k">'+label+'</span>'
+ +'<span class="now">'+now+'</span><span class="was">আগে ছিল '+was+'</span>'+chip+'</div>'}
+function crmFetchVisitors(){
+ if(!crmVisTried&&VISITORS==null){
+  crmVisTried=true;
+  var key='visits'+(db.settings.visitorEpoch||'');
+  try{fetch('https://abacus.jasoncameron.dev/get/tourbuzz-bd/'+key)
+   .then(function(r){return r.json()})
+   .then(function(d){if(d&&typeof d.value==='number'){VISITORS=d.value;VISITOR_GLOBAL=true;paintVisitors();crmRerender()}})
+   .catch(function(){})}catch(e){}}
+ if(!crmDailyTried){
+  crmDailyTried=true;
+  var now=new Date(),days=[],d=monthStart(now);
+  while(d<=now){days.push(dkey(d));d=addDays(d,1)}
+  var epoch=db.settings.visitorEpoch||'',left=days.length;
+  days.forEach(function(k){
+   var done=function(){if(--left<=0)crmRerender()};
+   try{fetch('https://abacus.jasoncameron.dev/get/tourbuzz-bd/day'+epoch+'-'+k)
+    .then(function(r){return r.ok?r.json():null})
+    .then(function(v){crmDaily[k]=(v&&typeof v.value==='number')?v.value:0;done()})
+    .catch(function(){crmDaily[k]=+visitLog()[k]||0;done()})}catch(e){crmDaily[k]=+visitLog()[k]||0;done()}})}}
+function crmRerender(){
+ if(atab!=='crm'||!adminUser)return;
+ var ae=document.activeElement;
+ if(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)&&ae.closest&&ae.closest('#tb-admin'))return;
+ renderAdmin()}
+function crmSeries(from,to,metric,buckets){
+ var start=parseKey(from),end=parseKey(to);
+ var days=Math.max(1,Math.round((end-start)/86400000)+1);
+ var size=Math.max(1,Math.ceil(days/buckets));
+ var out=[],labels=[];
+ for(var i=0;i<buckets;i++){
+  var bs=addDays(start,i*size),be=addDays(bs,size-1);
+  if(bs>end&&i>0){out.push(0);labels.push('');continue}
+  if(be>end)be=end;
+  var v=0;
+  if(metric==='visitors')v=visitorsIn(dkey(bs),dkey(be));
+  else (db.bookings||[]).forEach(function(b){
+   var k=dkey(bkDate(b));if(k<dkey(bs)||k>dkey(be))return;
+   v+=metric==='income'?bkIncome(b):1});
+  out.push(v);
+  labels.push(bs.getDate()+'/'+(bs.getMonth()+1))}
+ return {values:out,labels:labels}}
+function crmChart(){
+ var days=Math.max(1,Math.round((parseKey(crmTo)-parseKey(crmFrom))/86400000)+1);
+ var buckets=Math.min(31,days);
+ var A=crmSeries(crmFrom,crmTo,crmMetric,buckets);
+ var B=crmSeries(crmCmpFrom,crmCmpTo,crmMetric,buckets);
+ var max=Math.max.apply(null,A.values.concat(B.values).concat([1]))*1.15;
+ var W=720,H=280,pl=54,pr=14,pt=16,pb=34,iw=W-pl-pr,ih=H-pt-pb;
+ function X(i){return buckets===1?pl+iw/2:pl+iw*i/(buckets-1)}
+ function Y(v){return pt+ih-(v/max)*ih}
+ function pts(s){return s.values.map(function(v,i){return X(i).toFixed(1)+','+Y(v).toFixed(1)}).join(' ')}
+ var fmt=function(v){return crmMetric==='income'?tk(v):fmtN(v)};
+ var h='<div class="tb-chart-wrap"><svg class="tb-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="CRM চার্ট">';
+ for(var g=0;g<=4;g++){var gv=max*g/4,gy=Y(gv);
+  h+='<line class="grid-l" x1="'+pl+'" y1="'+gy+'" x2="'+(W-pr)+'" y2="'+gy+'"/>'
+  +'<text class="axis" x="'+(pl-8)+'" y="'+(gy+4)+'" text-anchor="end">'
+  +(crmMetric==='income'?(gv>=1000?Math.round(gv/100)/10+'k':Math.round(gv)):Math.round(gv))+'</text>'}
+ h+='<polygon class="area-a" points="'+pl+','+(pt+ih)+' '+pts(A)+' '+(W-pr)+','+(pt+ih)+'"/>';
+ h+='<polyline class="line-b" points="'+pts(B)+'"/>';
+ h+='<polyline class="line-a" points="'+pts(A)+'"/>';
+ var step=Math.ceil(buckets/7);
+ A.labels.forEach(function(l,i){
+  if(i%step===0||i===buckets-1)
+   h+='<text class="axis" x="'+X(i)+'" y="'+(H-10)+'" text-anchor="middle">'+esc(l)+'</text>'});
+ A.values.forEach(function(v,i){
+  h+='<g class="pt a" data-act="crmTip" data-a="'+esc(A.labels[i])+'" data-b="'+esc(fmt(v)+'|'+fmt(B.values[i]))+'">'
+  +'<circle class="hit" cx="'+X(i)+'" cy="'+Y(v)+'" r="17"/><circle cx="'+X(i)+'" cy="'+Y(v)+'" r="5"/></g>'});
+ B.values.forEach(function(v,i){
+  h+='<g class="pt b" data-act="crmTip" data-a="'+esc(A.labels[i])+'" data-b="'+esc(fmt(A.values[i])+'|'+fmt(v))+'">'
+  +'<circle class="hit" cx="'+X(i)+'" cy="'+Y(v)+'" r="17"/><circle cx="'+X(i)+'" cy="'+Y(v)+'" r="4.4"/></g>'});
+ h+='</svg><div class="tb-tip" id="crm-tip"></div></div>';
+ return h}
+function crmCustomers(){
+ var map={};
+ (db.users||[]).forEach(function(u){
+  var k=normPhone(u.phone||'')||normEmail(u.email||'')||String(u.name||'').trim().toLowerCase();
+  if(!k)return;
+  map[k]={key:k,name:u.name||'',phone:u.phone||'',email:u.email||'',joined:u.created||'',bookings:[],spent:0}});
+ (db.bookings||[]).forEach(function(b){
+  var k=custKeyOf(b);if(!k)return;
+  if(!map[k])map[k]={key:k,name:b.name||'',phone:b.phone||'',email:b.email||'',joined:'',bookings:[],spent:0};
+  var c=map[k];
+  if(!c.name)c.name=b.name||'';if(!c.phone)c.phone=b.phone||'';if(!c.email)c.email=b.email||'';
+  c.bookings.push(b);c.spent+=bkIncome(b)});
+ var list=Object.keys(map).map(function(k){return map[k]});
+ list.forEach(function(c){
+  c.bookings.sort(function(x,y){return bkDate(y)-bkDate(x)});
+  c.done=c.bookings.filter(function(b){return b.status==='Confirmed'||b.status==='Completed'}).length;
+  c.last=c.bookings.length?bkDate(c.bookings[0]):null;
+  c.seg=(c.done>=3||c.spent>=30000)?'vip':(c.bookings.length>=2?'regular':'new')});
+ list.sort(function(x,y){return y.spent-x.spent||y.bookings.length-x.bookings.length});
+ return list}
+function segBadge(s){
+ return s==='vip'?'<span class="tb-seg-badge vip">VIP</span>'
+  :s==='regular'?'<span class="tb-seg-badge regular">নিয়মিত</span>'
+  :'<span class="tb-seg-badge new">নতুন</span>'}
+function crmAdmin(){
+ crmInitRange();crmFetchVisitors();
+ var now=new Date(),todayK=dkey(now);
+ var mFrom=dkey(monthStart(now)),mTo=todayK;
+ var pmStart=monthStart(addDays(monthStart(now),-1));
+ var pmFrom=dkey(pmStart),pmTo=dkey(addDays(monthStart(now),-1));
+ var cur=rangeStats(mFrom,mTo),prev=rangeStats(pmFrom,pmTo);
+ var all=rangeStats('2000-01-01','2999-12-31');
+ var range=rangeStats(crmFrom,crmTo),cmp=rangeStats(crmCmpFrom,crmCmpTo);
+ var hour=now.getHours();
+ var greet=hour<5?'শুভ রাত্রি':hour<12?'শুভ সকাল':hour<16?'শুভ দুপুর':hour<19?'শুভ বিকেল':'শুভ সন্ধ্যা';
+ var h='<div class="tb-crm">';
+ /* greeting */
+ h+='<div class="tb-hello" style="margin:0"><div><h3>আসসালামু আলাইকুম, '+esc(adminUser.name)+'</h3>'
+ +'<p>'+greet+' · আজ '+fdate(now)+' · '+monthLabel(now)+' মাসের হিসাব নিচে সাজানো আছে।</p></div>'
+ +'<div class="qa no-print"><button class="tb-btn gold" data-act="crmCsv">CSV রিপোর্ট নামান</button>'
+ +'<button class="tb-btn ghost" style="color:#F8F5ED;border-color:#F3DFA8" data-act="crmPrint">প্রিন্ট রিপোর্ট নামান</button></div></div>';
+ /* headline cards */
+ var pkgCount={};(db.bookings||[]).forEach(function(b){
+  if(b.status!=='Cancelled')pkgCount[b.pkg]=(pkgCount[b.pkg]||0)+1});
+ var bestPkg=Object.keys(pkgCount).sort(function(a,b){return pkgCount[b]-pkgCount[a]})[0];
+ var bestShare=bestPkg&&all.bookings?Math.round(pkgCount[bestPkg]/Math.max(1,(db.bookings||[]).filter(function(b){return b.status!=='Cancelled'}).length)*100):0;
+ var bestCur=bestPkg?(db.bookings||[]).filter(function(b){return b.pkg===bestPkg&&dkey(bkDate(b))>=mFrom&&dkey(bkDate(b))<=mTo}).length:0;
+ var bestPrev=bestPkg?(db.bookings||[]).filter(function(b){return b.pkg===bestPkg&&dkey(bkDate(b))>=pmFrom&&dkey(bkDate(b))<=pmTo}).length:0;
+ h+='<div class="tb-crm-grid">'
+ +crmCard('packages','মোট প্যাকেজ',fmtN((db.packages||[]).length),
+   fmtN((db.destinations||[]).length)+'টি গন্তব্যে ট্যুর চলছে')
+ +crmCard('bookings','সম্পন্ন বুকিং',fmtN(all.completed),
+   'এই মাসে '+fmtN(cur.completed)+'টি '+pctChip(cur.completed,prev.completed))
+ +crmCard('requests','বাতিল বুকিং',fmtN(all.cancelled),
+   'এই মাসে '+fmtN(cur.cancelled)+'টি '+pctChip(cur.cancelled,prev.cancelled,true))
+ +'<div class="tb-crm-card"><span class="ic">'+aIcon('reviews')+'</span>'
+ +'<div class="lb">সেরা প্যাকেজ</div>'
+ +(bestPkg?'<div class="vl txt">'+esc(bestPkg)+'</div><div class="nt">'
+   +fmtN(pkgCount[bestPkg])+'টি বুকিং · মোট বুকিংয়ের '+bestShare+'% '+pctChip(bestCur,bestPrev)+'</div>'
+  :'<div class="vl txt">এখনো বুকিং নেই</div><div class="nt">বুকিং এলেই সেরা প্যাকেজ এখানে দেখাবে।</div>')
+ +'</div></div>';
+ /* this month vs last + all time */
+ h+='<div class="tb-crm-cols"><div class="tb-panel"><h3>'+monthLabel(now)+' বনাম '+monthLabel(pmStart)+'</h3>'
+ +'<p class="sub">এই মাসের হিসাব গত মাসের সঙ্গে তুলনা করে। আয় ধরা হয়েছে Confirmed ও Completed বুকিং থেকে।</p>'
+ +cmpRow('আয়',tk(cur.income),tk(prev.income),pctChip(cur.income,prev.income))
+ +cmpRow('বুকিং',fmtN(cur.bookings)+'টি',fmtN(prev.bookings)+'টি',pctChip(cur.bookings,prev.bookings))
+ +cmpRow('কাস্টমার',fmtN(cur.customerCount)+' জন',fmtN(prev.customerCount)+' জন',pctChip(cur.customerCount,prev.customerCount))
+ +cmpRow('অগ্রিম সংগ্রহ',tk(cur.advance),tk(prev.advance),pctChip(cur.advance,prev.advance))
+ +'</div>'
+ +'<div class="tb-panel"><h3>সবসময়ের মোট হিসাব</h3>'
+ +'<p class="sub">ওয়েবসাইট শুরুর পর থেকে এই পর্যন্ত সব বুকিংয়ের যোগফল।</p>'
+ +cmpRow('মোট আয়',tk(all.income),'Confirmed + Completed','')
+ +cmpRow('মোট বুকিং',fmtN(all.bookings)+'টি',
+   'Pending '+fmtN(all.pending)+' · Confirmed '+fmtN(all.confirmed),'')
+ +cmpRow('মোট কাস্টমার',fmtN(all.customerCount)+' জন','বুকিং করা কাস্টমার','')
+ +cmpRow('মোট অগ্রিম',tk(all.advance),'বাতিল বাদে','')
+ +'</div></div>';
+ /* visitors + conversion */
+ var visToday=visitorsOn(todayK),visMonth=visitorsIn(mFrom,mTo);
+ var visTotal=VISITORS==null?null:VISITORS+(+db.settings.visitorBase||0);
+ var convMonth=visMonth>0?(cur.bookings/visMonth*100):null;
+ var convAll=(visTotal&&visTotal>0)?(all.bookings/visTotal*100):null;
+ h+='<div class="tb-panel"><h3>ওয়েবসাইট ভিজিটর ও কনভার্সন</h3>'
+ +'<p class="sub">কতজন ওয়েবসাইট দেখছেন আর তাদের কতজন বুকিং করছেন। আজ ও এই মাসের হিসাব দৈনিক ভিজিটর কাউন্টার থেকে আসে — CRM চালুর আগের দিনের আলাদা হিসাব নেই, তাই প্রথম দিকে সংখ্যা কম দেখাতে পারে। মোট ভিজিটর '
+ +(VISITOR_GLOBAL?'সবার হিসাব (গ্লোবাল কাউন্টার)।':'এখন শুধু এই ব্রাউজারের হিসাব দেখাচ্ছে, গ্লোবাল কাউন্টারে পৌঁছানো যায়নি।')+'</p>'
+ +'<div class="tb-crm-grid">'
+ +crmCard('gallery','আজকের ভিজিটর',fmtN(visToday),'আজ '+now.getDate()+' '+BNMONTH[now.getMonth()])
+ +crmCard('gallery','এই মাসের ভিজিটর',fmtN(visMonth),monthLabel(now))
+ +crmCard('gallery','মোট ভিজিটর',visTotal==null?'গোনা হচ্ছে…':fmtN(visTotal),
+   VISITOR_GLOBAL?'শুরু থেকে এই পর্যন্ত':'শুধু এই ব্রাউজার')
+ +crmCard('activity','ভিজিটর → বুকিং',
+   convMonth==null?'—':convMonth.toFixed(1)+'%',
+   'এই মাসে '+fmtN(cur.bookings)+' বুকিং / '+fmtN(visMonth)+' ভিজিটর'
+   +(convAll==null?'':' · সবসময় '+convAll.toFixed(1)+'%'))
+ +'</div></div>';
+ /* date range + two-period comparison + chart */
+ h+='<div class="tb-panel"><h3>তারিখ অনুযায়ী হিসাব ও তুলনা</h3>'
+ +'<p class="sub">নিজের পছন্দের সময়কাল বেছে নিন, আরেকটা সময়কালের সঙ্গে তুলনা করুন। চার্টে লাইনের পয়েন্টে ট্যাপ করলেই ওই দিনের হিসাব দেখাবে।</p>'
+ +'<div class="tb-crm-tools no-print" style="margin-bottom:14px"><span class="tb-seg">'
+ +[['today','আজ'],['month','এই মাস'],['lastmonth','গত মাস'],['d30','গত ৩০ দিন'],['year','এই বছর'],['all','সবসময়']]
+  .map(function(p){return '<button data-act="crmPreset" data-a="'+p[0]+'">'+p[1]+'</button>'}).join('')
+ +'</span></div>'
+ +'<div class="tb-crm-dates no-print">'
+ +'<div><label>শুরু (মূল সময়কাল)</label><input type="date" id="crm-from" value="'+crmFrom+'"></div>'
+ +'<div><label>শেষ (মূল সময়কাল)</label><input type="date" id="crm-to" value="'+crmTo+'"></div>'
+ +'<div><label>শুরু (তুলনার সময়কাল)</label><input type="date" id="crm-cfrom" value="'+crmCmpFrom+'"></div>'
+ +'<div><label>শেষ (তুলনার সময়কাল)</label><input type="date" id="crm-cto" value="'+crmCmpTo+'"></div>'
+ +'<div class="apply"><button class="tb-btn" data-act="crmApply">হিসাব দেখুন</button></div></div>'
+ +'<div class="tb-err" id="crm-err"></div>'
+ +'<div class="tb-crm-grid" style="margin:14px 0">'
+ +crmCard('coupons','আয় ('+crmFrom+' → '+crmTo+')',tk(range.income),
+   'তুলনায় '+tk(cmp.income)+' '+pctChip(range.income,cmp.income))
+ +crmCard('bookings','বুকিং',fmtN(range.bookings)+'টি',
+   'তুলনায় '+fmtN(cmp.bookings)+'টি '+pctChip(range.bookings,cmp.bookings))
+ +crmCard('customers','কাস্টমার',fmtN(range.customerCount)+' জন',
+   'তুলনায় '+fmtN(cmp.customerCount)+' জন '+pctChip(range.customerCount,cmp.customerCount))
+ +crmCard('gallery','ভিজিটর',fmtN(range.visitors),
+   'তুলনায় '+fmtN(cmp.visitors)+' '+pctChip(range.visitors,cmp.visitors)
+   +(range.conversion==null?'':' · কনভার্সন '+range.conversion.toFixed(1)+'%'))
+ +'</div>'
+ +'<div class="tb-crm-tools no-print" style="margin-bottom:10px"><span class="tb-seg">'
+ +[['income','আয়'],['bookings','বুকিং'],['visitors','ভিজিটর']].map(function(m){
+   return '<button class="'+(crmMetric===m[0]?'on':'')+'" data-act="crmMetric" data-a="'+m[0]+'">'+m[1]+'</button>'}).join('')
+ +'</span></div>'
+ +'<p class="tb-legend"><span><i></i>মূল সময়কাল ('+crmFrom+' → '+crmTo+')</span>'
+ +'<span class="b"><i></i>তুলনার সময়কাল ('+crmCmpFrom+' → '+crmCmpTo+')</span></p>'
+ +crmChart()
+ +((db.bookings||[]).length?'':'<p class="sub" style="margin:10px 0 0">এখনো কোনো বুকিং আসেনি — বুকিং এলেই চার্টে লাইন উঠবে। ভিজিটরের লাইন আজ থেকে জমতে শুরু করেছে।</p>')
+ +'</div>';
+ /* monthly table */
+ var months={},firstK=mFrom;
+ (db.bookings||[]).forEach(function(b){var k=dkey(bkDate(b)).slice(0,7);if(k<firstK)firstK=k+'-01'});
+ Object.keys(visitLog()).forEach(function(k){if(k<firstK)firstK=k});
+ var md=monthStart(parseKey(firstK)),guard=0,monthRows=[];
+ while(md<=monthStart(now)&&guard++<60){
+  var f=dkey(md),t=dkey(addDays(monthStart(addDays(md,32)),-1));
+  if(t>todayK)t=todayK;
+  monthRows.push({d:new Date(md),st:rangeStats(f,t)});
+  md=monthStart(addDays(md,32))}
+ monthRows.reverse();
+ h+='<div class="tb-panel"><h3>মাস অনুযায়ী হিসাব</h3>'
+ +'<p class="sub">প্রতি মাসের বুকিং, কাস্টমার, ভিজিটর আর আয় — আগের মাসের তুলনায় আয় কতটা বাড়ল বা কমল তাও আছে।</p>'
+ +'<table class="tb-crm-table"><tr><th>মাস</th><th class="num">বুকিং</th><th class="num">সম্পন্ন</th>'
+ +'<th class="num">বাতিল</th><th class="num">কাস্টমার</th><th class="num">ভিজিটর</th><th class="num">আয়</th><th class="num">আগের মাসের তুলনায়</th></tr>'
+ +monthRows.slice(0,24).map(function(r,i){
+   var older=monthRows[i+1];
+   function cell(lb,v){return '<td class="num"><span class="lbl">'+lb+'</span><span class="val">'+v+'</span></td>'}
+   return '<tr><td><span class="lbl">মাস</span><span class="val"><b>'+monthLabel(r.d)+'</b></span></td>'
+   +cell('বুকিং',fmtN(r.st.bookings))+cell('সম্পন্ন',fmtN(r.st.completed))
+   +cell('বাতিল',fmtN(r.st.cancelled))+cell('কাস্টমার',fmtN(r.st.customerCount))
+   +cell('ভিজিটর',fmtN(r.st.visitors))+cell('আয়',tk(r.st.income))
+   +cell('তুলনায়',older?pctChip(r.st.income,older.st.income):'<span class="tb-chip flat">প্রথম মাস</span>')
+   +'</tr>'}).join('')
+ +'</table>'
+ +(monthRows.length>24?'<p class="sub" style="margin:10px 0 0">সর্বশেষ ২৪ মাস দেখানো হচ্ছে।</p>':'')
+ +'</div>';
+ /* best packages + destinations */
+ var pkgAgg={};
+ (db.bookings||[]).forEach(function(b){
+  if(!pkgAgg[b.pkg])pkgAgg[b.pkg]={name:b.pkg,n:0,income:0};
+  if(b.status!=='Cancelled')pkgAgg[b.pkg].n++;
+  pkgAgg[b.pkg].income+=bkIncome(b)});
+ var topPkgs=Object.keys(pkgAgg).map(function(k){return pkgAgg[k]})
+  .sort(function(a,b){return b.n-a.n||b.income-a.income}).slice(0,5);
+ var destAgg={};
+ (db.bookings||[]).forEach(function(b){
+  var p=b.pkgId?pkg(b.pkgId):null;
+  var dest=(p&&p.dest)||'অন্যান্য';
+  if(!destAgg[dest])destAgg[dest]={name:dest,n:0,income:0};
+  if(b.status!=='Cancelled')destAgg[dest].n++;
+  destAgg[dest].income+=bkIncome(b)});
+ var topDest=Object.keys(destAgg).map(function(k){return destAgg[k]})
+  .sort(function(a,b){return b.n-a.n||b.income-a.income}).slice(0,5);
+ function barList(list,empty){
+  if(!list.length)return '<div class="tb-empty">'+empty+'</div>';
+  var mx=Math.max.apply(null,list.map(function(x){return x.n}).concat([1]));
+  return list.map(function(x){
+   return '<div class="tb-bar-row2"><span class="nm">'+esc(x.name)
+   +'<small>আয় '+tk(x.income)+'</small></span>'
+   +'<span class="track"><i style="width:'+Math.round(x.n/mx*100)+'%"></i></span>'
+   +'<b>'+fmtN(x.n)+' বুকিং</b></div>'}).join('')}
+ h+='<div class="tb-crm-cols"><div class="tb-panel"><h3>সেরা প্যাকেজ (শীর্ষ ৫)</h3>'
+ +'<p class="sub">সবসময়ের বুকিং অনুযায়ী।</p>'
+ +barList(topPkgs,'বুকিং এলেই কোন প্যাকেজ সবচেয়ে বেশি চলছে এখানে দেখা যাবে।')
+ +'</div><div class="tb-panel"><h3>সেরা গন্তব্য (শীর্ষ ৫)</h3>'
+ +'<p class="sub">কোন জায়গায় সবচেয়ে বেশি ট্যুর বুক হচ্ছে।</p>'
+ +barList(topDest,'বুকিং এলেই সেরা গন্তব্য এখানে দেখা যাবে।')
+ +'</div></div>';
+ /* recent bookings / transactions */
+ var recent=(db.bookings||[]).slice()
+  .sort(function(a,b){return bkDate(b)-bkDate(a)}).slice(0,10);
+ h+='<div class="tb-panel"><h3>সাম্প্রতিক বুকিং ও লেনদেন</h3>'
+ +'<p class="sub">সর্বশেষ ১০টি বুকিং — অগ্রিম, পেমেন্ট মাধ্যম আর অবস্থাসহ।</p>'
+ +(recent.length
+  ?'<table class="tb-crm-table"><tr><th>বুকিং</th><th>কাস্টমার</th><th class="num">মোট</th>'
+   +'<th class="num">অগ্রিম</th><th>পেমেন্ট</th><th>অবস্থা</th></tr>'
+   +recent.map(function(b){
+     function cell(lb,v,cls){return '<td class="'+(cls||'')+'"><span class="lbl">'+lb+'</span><span class="val">'+v+'</span></td>'}
+     return '<tr>'
+     +cell('বুকিং','<b>'+esc(b.pkg)+'</b><br><small>'+esc(b.id)+' · '+esc(b.dateText||b.date||'')+'</small>')
+     +cell('কাস্টমার',esc(b.name)+'<br><small>'+esc(b.phone||'')+'</small>')
+     +cell('মোট',tk(b.total),'num')+cell('অগ্রিম',tk(b.advance),'num')
+     +cell('পেমেন্ট',esc(b.method||'—')+(b.trx?'<br><small>TrxID: '+esc(b.trx)+'</small>':'')
+       +'<br><small>'+esc(b.payment||'')+'</small>')
+     +cell('অবস্থা','<span class="tb-st '+esc(b.status)+'">'+esc(b.status)+'</span>')
+     +'</tr>'}).join('')+'</table>'
+  :'<div class="tb-empty">এখনো কোনো বুকিং আসেনি। কাস্টমার বুকিং করলেই লেনদেন এখানে জমা হবে।</div>')
+ +'</div>';
+ /* customers */
+ var customers=crmCustomers();crmCustCache=customers;
+ var notes=db.settings.crmNotes||{};
+ var segCount={all:customers.length,vip:0,regular:0,new:0};
+ customers.forEach(function(c){segCount[c.seg]++});
+ var follows=customers.filter(function(c){
+   var n=notes[c.key];return n&&(n.note||n.date)})
+  .map(function(c){return {c:c,n:notes[c.key]}})
+  .sort(function(a,b){return String(a.n.date||'9999')<String(b.n.date||'9999')?-1:1});
+ h+='<div class="tb-panel"><h3>কাস্টমার তালিকা</h3>'
+ +'<p class="sub">VIP = ৩+ নিশ্চিত বুকিং অথবা মোট খরচ ৳৩০,০০০+ · নিয়মিত = ২+ বুকিং · নতুন = প্রথম বুকিং। '
+ +'নামে ট্যাপ করলেই প্রোফাইল, বুকিংয়ের ইতিহাস, WhatsApp/কল আর ফলো-আপ নোট পাবেন।</p>';
+ if(follows.length){
+  h+='<h3 style="font-size:17px;margin-top:6px">ফলো-আপ মনে করিয়ে দেওয়া</h3>'
+  +follows.slice(0,8).map(function(f){
+    var due=f.n.date&&f.n.date<=todayK;
+    return '<div class="tb-follow"><span class="m"><b>'+esc(f.c.name||f.c.phone)+'</b> '+segBadge(f.c.seg)
+    +'<small>'+esc(f.n.note||'')+(f.n.date?' · তারিখ: '+esc(f.n.date):'')+'</small></span>'
+    +(due?'<span class="tb-chip down">আজই যোগাযোগ করুন</span>':'<span class="tb-chip gold">আসছে</span>')
+    +(f.c.phone?'<a class="tb-btn small" href="https://wa.me/88'+esc(normPhone(f.c.phone))+'" target="_blank" rel="noopener">WhatsApp</a>':'')
+    +'</div>'}).join('')
+  +'<div style="height:14px"></div>'}
+ h+='<div class="tb-crm-tools no-print" style="margin-bottom:14px"><span class="tb-seg">'
+ +[['all','সবাই ('+segCount.all+')'],['vip','VIP ('+segCount.vip+')'],
+   ['regular','নিয়মিত ('+segCount.regular+')'],['new','নতুন ('+segCount.new+')']]
+  .map(function(s){return '<button class="'+(crmSeg===s[0]?'on':'')+'" data-act="crmSeg" data-a="'+s[0]+'">'+s[1]+'</button>'}).join('')
+ +'</span><span class="sp"></span>'
+ +'<input id="crm-search" type="search" placeholder="নাম বা মোবাইল নম্বর খুঁজুন" style="flex:1 1 200px;max-width:320px"></div>';
+ var shown=customers.filter(function(c){return crmSeg==='all'||c.seg===crmSeg});
+ if(!customers.length)
+  h+='<div class="tb-empty">এখনো কোনো কাস্টমার নেই। কেউ বুকিং বা লগইন করলেই তার প্রোফাইল এখানে তৈরি হবে।</div>';
+ else if(!shown.length)
+  h+='<div class="tb-empty">এই গ্রুপে এখনো কেউ নেই।</div>';
+ else h+=shown.map(function(c){
+  var idx=customers.indexOf(c),n=notes[c.key]||{};
+  var search=(c.name+' '+c.phone+' '+c.email).toLowerCase();
+  return '<details class="tb-cust" data-seg="'+c.seg+'" data-search="'+esc(search)+'">'
+  +'<summary><span class="av">'+esc((c.name||'ক').trim().charAt(0))+'</span>'
+  +'<span class="who"><b>'+esc(c.name||'নাম নেই')+'</b><small>'+esc([c.phone,c.email].filter(Boolean).join(' · ')||'যোগাযোগের তথ্য নেই')+'</small></span>'
+  +segBadge(c.seg)
+  +'<span class="nums"><span><b>'+fmtN(c.bookings.length)+'</b>বুকিং</span>'
+  +'<span><b>'+tk(c.spent)+'</b>মোট খরচ</span></span></summary>'
+  +'<div class="in">'
+  +'<p class="sub" style="margin:10px 0 4px">'
+  +(c.joined?'যোগ দিয়েছেন: '+esc(String(c.joined).slice(0,10))+' · ':'')
+  +(c.last?'শেষ বুকিং: '+dkey(c.last)+' · ':'')
+  +'নিশ্চিত বুকিং: '+fmtN(c.done)+'টি</p>'
+  +(c.bookings.length
+    ?'<div class="hist">'+c.bookings.map(function(b){
+       return '<div class="r"><span class="m"><b>'+esc(b.pkg)+'</b>'
+       +'<small>'+esc(b.id)+' · যাত্রা '+esc(b.dateText||b.date||'')+' · '+tk(b.total)+'</small></span>'
+       +'<span class="tb-st '+esc(b.status)+'">'+esc(b.status)+'</span></div>'}).join('')+'</div>'
+    :'<p class="sub">এখনো বুকিং করেননি — লগইন করা কাস্টমার।</p>')
+  +'<div class="tb-row no-print" style="margin:12px 0">'
+  +(c.phone?'<a class="tb-btn small" href="https://wa.me/88'+esc(normPhone(c.phone))+'" target="_blank" rel="noopener">WhatsApp করুন</a>'
+    +'<a class="tb-btn ghost small" href="tel:'+esc(normPhone(c.phone))+'">কল করুন</a>':'')
+  +(c.email?'<a class="tb-btn ghost small" href="mailto:'+esc(c.email)+'">ইমেইল</a>':'')
+  +'</div>'
+  +'<div class="tb-f2 no-print"><div class="full"><label>ফলো-আপ নোট</label>'
+  +'<textarea id="crm-note-'+idx+'" rows="2" placeholder="যেমন: সাজেক ট্যুরে আগ্রহী, ঈদের আগে আবার জানাতে হবে">'+esc(n.note||'')+'</textarea></div>'
+  +'<div><label>ফলো-আপের তারিখ</label><input type="date" id="crm-fdate-'+idx+'" value="'+esc(n.date||'')+'"></div>'
+  +'<div style="display:flex;align-items:end"><button class="tb-btn small" data-act="crmNoteSave" data-a="'+idx+'">নোট সেভ করুন</button></div></div>'
+  +'<div class="tb-err" id="crm-nmsg-'+idx+'"></div>'
+  +(n.updatedBy?'<p class="sub" style="margin:6px 0 0">শেষ নোট: '+esc(n.updatedBy)+' · '+esc(String(n.updatedAt||'').slice(0,10))+'</p>':'')
+  +'</div></details>'}).join('');
+ h+='<p class="sub" style="margin:14px 0 0">মনে রাখবেন: এই হিসাব এই ব্রাউজারে জমা বুকিং থেকে তৈরি। '
+ +'সার্ভার/ডেটাবেস যুক্ত হলে সব ডিভাইসের বুকিং একসঙ্গে এখানে দেখা যাবে। নিয়মিত ব্যাকআপ নামিয়ে রাখুন।</p>';
+ h+='</div></div>';
+ return h}
+function crmBind(){
+ var s=$('crm-search');if(!s)return;
+ function apply(){
+  var q=s.value.trim().toLowerCase();
+  document.querySelectorAll('.tb-cust').forEach(function(el){
+   el.style.display=(!q||(el.getAttribute('data-search')||'').indexOf(q)>-1)?'':'none'})}
+ s.addEventListener('input',apply);apply()}
+function crmPreset(p){
+ if(!can('crm'))return;
+ var now=new Date(),today=dkey(now);
+ if(p==='today'){crmFrom=today;crmTo=today;crmCmpFrom=dkey(addDays(now,-1));crmCmpTo=crmCmpFrom}
+ else if(p==='month'){crmFrom=dkey(monthStart(now));crmTo=today;
+  var pm=monthStart(addDays(monthStart(now),-1));crmCmpFrom=dkey(pm);crmCmpTo=dkey(addDays(monthStart(now),-1))}
+ else if(p==='lastmonth'){var pm2=monthStart(addDays(monthStart(now),-1));
+  crmFrom=dkey(pm2);crmTo=dkey(addDays(monthStart(now),-1));
+  var pm3=monthStart(addDays(pm2,-1));crmCmpFrom=dkey(pm3);crmCmpTo=dkey(addDays(pm2,-1))}
+ else if(p==='d30'){crmFrom=dkey(addDays(now,-29));crmTo=today;
+  crmCmpFrom=dkey(addDays(now,-59));crmCmpTo=dkey(addDays(now,-30))}
+ else if(p==='year'){crmFrom=now.getFullYear()+'-01-01';crmTo=today;
+  crmCmpFrom=(now.getFullYear()-1)+'-01-01';crmCmpTo=(now.getFullYear()-1)+'-12-31'}
+ else if(p==='all'){
+  var first=today;(db.bookings||[]).forEach(function(b){var k=dkey(bkDate(b));if(k<first)first=k});
+  crmFrom=first;crmTo=today;
+  var len=Math.max(1,Math.round((parseKey(crmTo)-parseKey(crmFrom))/86400000)+1);
+  crmCmpTo=dkey(addDays(parseKey(crmFrom),-1));crmCmpFrom=dkey(addDays(parseKey(crmCmpTo),-(len-1)))}
+ renderAdmin()}
+function crmApply(){
+ if(!can('crm'))return;
+ var f=$('crm-from').value,t=$('crm-to').value,cf=$('crm-cfrom').value,ct=$('crm-cto').value;
+ var err=$('crm-err');
+ if(!f||!t||!cf||!ct){err.textContent='চারটা তারিখই দিন।';return}
+ if(f>t||cf>ct){err.textContent='শুরুর তারিখ শেষের তারিখের পরে হতে পারবে না।';return}
+ crmFrom=f;crmTo=t;crmCmpFrom=cf;crmCmpTo=ct;renderAdmin()}
+function crmMetricSet(m){if(!can('crm'))return;crmMetric=m;renderAdmin()}
+function crmSegSet(s){if(!can('crm'))return;crmSeg=s;renderAdmin()}
+function crmTip(el){
+ var tip=$('crm-tip');if(!tip)return;
+ var parts=String(el.getAttribute('data-b')||'').split('|');
+ var metricLabel=crmMetric==='income'?'আয়':crmMetric==='bookings'?'বুকিং':'ভিজিটর';
+ tip.innerHTML='<b>'+esc(el.getAttribute('data-a')||'')+'</b> · '+metricLabel
+  +'<br>মূল সময়কাল: <b>'+esc(parts[0]||'')+'</b>'
+  +'<br>তুলনার সময়কাল: <b>'+esc(parts[1]||'')+'</b>';
+ var wrap=tip.parentNode,wr=wrap.getBoundingClientRect(),er=el.getBoundingClientRect();
+ tip.style.left=Math.max(70,Math.min(wr.width-70,er.left-wr.left+er.width/2))+'px';
+ tip.style.top=(er.top-wr.top)+'px';
+ tip.classList.add('show')}
+function crmNoteSave(idx){
+ if(!can('crm'))return;
+ var c=crmCustCache[+idx];if(!c)return;
+ var note=($('crm-note-'+idx)||{}).value||'',date=($('crm-fdate-'+idx)||{}).value||'';
+ db.settings.crmNotes=db.settings.crmNotes||{};
+ if(!note.trim()&&!date)delete db.settings.crmNotes[c.key];
+ else db.settings.crmNotes[c.key]={note:note.trim(),date:date,
+  updatedBy:adminUser?adminUser.name:'',updatedAt:new Date().toISOString()};
+ save();logAct('CRM ফলো-আপ নোট সেভ করেছেন',c.name||c.phone||'');
+ var msg=$('crm-nmsg-'+idx);
+ if(msg)msg.innerHTML='<span class="tb-ok">নোট সেভ হয়েছে।</span>'}
+function crmCsv(){
+ if(!can('crm'))return;
+ crmInitRange();
+ var rows=[['Tourbuzz BD CRM Report'],['Generated',new Date().toISOString()],
+  ['Range',crmFrom+' to '+crmTo],['Compare range',crmCmpFrom+' to '+crmCmpTo],[],
+  ['Month','Bookings','Completed','Cancelled','Customers','Visitors','Income (BDT)']];
+ var now=new Date(),md=monthStart(now);
+ for(var i=0;i<24;i++){
+  var f=dkey(md),t=dkey(addDays(monthStart(addDays(md,32)),-1));
+  if(t>dkey(now))t=dkey(now);
+  var st=rangeStats(f,t);
+  rows.push([monthLabel(md),st.bookings,st.completed,st.cancelled,st.customerCount,st.visitors,st.income]);
+  md=monthStart(addDays(md,-1));md=monthStart(md)}
+ rows.push([],['Bookings in range'],['Booking ID','Created','Package','Travel date','Customer','Phone','Total','Advance','Method','TrxID','Payment','Status']);
+ (db.bookings||[]).forEach(function(b){
+  var k=dkey(bkDate(b));if(k<crmFrom||k>crmTo)return;
+  rows.push([b.id,k,b.pkg,b.dateText||b.date,b.name,b.phone,b.total,b.advance,b.method,b.trx,b.payment,b.status])});
+ rows.push([],['Customers'],['Name','Phone','Email','Segment','Bookings','Total spent (BDT)','Follow-up note','Follow-up date']);
+ var notes=db.settings.crmNotes||{};
+ crmCustomers().forEach(function(c){
+  var n=notes[c.key]||{};
+  rows.push([c.name,c.phone,c.email,c.seg,c.bookings.length,c.spent,n.note||'',n.date||''])});
+ download('tourbuzz-crm-report.csv','\ufeff'+rows.map(function(r){
+  return r.map(function(c){return '"'+String(c==null?'':c).replace(/"/g,'""')+'"'}).join(',')}).join('\n'),'text/csv');
+ logAct('CRM CSV রিপোর্ট নামিয়েছেন')}
+function crmPrint(){
+ if(!can('crm'))return;
+ crmInitRange();
+ var now=new Date(),range=rangeStats(crmFrom,crmTo),cmp=rangeStats(crmCmpFrom,crmCmpTo);
+ var all=rangeStats('2000-01-01','2999-12-31');
+ var rows='',md=monthStart(now);
+ for(var i=0;i<12;i++){
+  var f=dkey(md),t=dkey(addDays(monthStart(addDays(md,32)),-1));
+  if(t>dkey(now))t=dkey(now);
+  var st=rangeStats(f,t);
+  rows+='<tr><td>'+monthLabel(md)+'</td><td>'+st.bookings+'</td><td>'+st.completed+'</td><td>'
+   +st.cancelled+'</td><td>'+st.customerCount+'</td><td>'+st.visitors+'</td><td>'+tk(st.income)+'</td></tr>';
+  md=monthStart(addDays(md,-1))}
+ var cust=crmCustomers().map(function(c){
+  return '<tr><td>'+esc(c.name)+'</td><td>'+esc(c.phone)+'</td><td>'+c.seg+'</td><td>'
+   +c.bookings.length+'</td><td>'+tk(c.spent)+'</td></tr>'}).join('');
+ var html='<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8">'
+ +'<title>Tourbuzz BD — CRM রিপোর্ট</title><style>'
+ +'body{font-family:sans-serif;color:#17233B;margin:32px;line-height:1.7}'
+ +'h1{color:#164734;margin:0}h2{color:#164734;margin:26px 0 8px}'
+ +'table{border-collapse:collapse;width:100%;font-size:14px}'
+ +'th,td{border:1px solid #d8c9a3;padding:8px;text-align:left}th{background:#F1EBDA}'
+ +'.cards{display:flex;gap:14px;flex-wrap:wrap}.card{border:1px solid #d8c9a3;border-radius:14px;padding:14px 18px}'
+ +'.card b{display:block;font-size:22px;color:#164734}@media print{body{margin:12px}}'
+ +'</style></head><body>'
+ +'<h1>Tourbuzz BD — CRM হিসাব রিপোর্ট</h1>'
+ +'<p>তৈরি: '+fdate(now)+' · মূল সময়কাল: '+crmFrom+' → '+crmTo
+ +' · তুলনার সময়কাল: '+crmCmpFrom+' → '+crmCmpTo+'</p>'
+ +'<div class="cards">'
+ +'<div class="card">মোট আয় (সবসময়)<b>'+tk(all.income)+'</b></div>'
+ +'<div class="card">মোট বুকিং<b>'+all.bookings+'</b></div>'
+ +'<div class="card">মোট কাস্টমার<b>'+all.customerCount+'</b></div>'
+ +'<div class="card">এই সময়কালের আয়<b>'+tk(range.income)+'</b>তুলনায় '+tk(cmp.income)+'</div>'
+ +'<div class="card">এই সময়কালের বুকিং<b>'+range.bookings+'</b>তুলনায় '+cmp.bookings+'</div>'
+ +'<div class="card">ভিজিটর<b>'+range.visitors+'</b>তুলনায় '+cmp.visitors+'</div>'
+ +'</div>'
+ +'<h2>মাস অনুযায়ী হিসাব (সর্বশেষ ১২ মাস)</h2>'
+ +'<table><tr><th>মাস</th><th>বুকিং</th><th>সম্পন্ন</th><th>বাতিল</th><th>কাস্টমার</th><th>ভিজিটর</th><th>আয়</th></tr>'
+ +rows+'</table>'
+ +'<h2>কাস্টমার তালিকা</h2>'
+ +'<table><tr><th>নাম</th><th>মোবাইল</th><th>গ্রুপ</th><th>বুকিং</th><th>মোট খরচ</th></tr>'
+ +(cust||'<tr><td colspan="5">এখনো কাস্টমার নেই</td></tr>')+'</table>'
+ +'<p>এই ফাইলটা ব্রাউজারে খুলে প্রিন্ট বা PDF সেভ করা যাবে।</p>'
+ +'</body></html>';
+ download('tourbuzz-crm-report.html',html,'text/html');
+ logAct('CRM প্রিন্ট রিপোর্ট নামিয়েছেন')}
+
+
 var ATABS=[
- ['profile','আমার প্রোফাইল','মূল'],['dash','ড্যাশবোর্ড','মূল'],['bookings','বুকিং','মূল'],['requests','অনুরোধ ও টিকিট','মূল'],['reviews','রিভিউ','মূল'],
+ ['profile','আমার প্রোফাইল','মূল'],['dash','ড্যাশবোর্ড','মূল'],['crm','CRM হিসাব','মূল'],['bookings','বুকিং','মূল'],['requests','অনুরোধ ও টিকিট','মূল'],['reviews','রিভিউ','মূল'],
  ['packages','প্যাকেজ','কনটেন্ট'],['destinations','গন্তব্য','কনটেন্ট'],['blog','ব্লগ','কনটেন্ট'],
  ['gallery','গ্যালারি ও সব ছবি','কনটেন্ট'],['faqs','প্রশ্ন-উত্তর','কনটেন্ট'],['services','সার্ভিস','কনটেন্ট'],
  ['cats','ভ্রমণের ধরন','কনটেন্ট'],['coupons','কুপন','কনটেন্ট'],
@@ -3459,6 +4150,7 @@ function renderAdmin(){
   +'<p style="margin:16px 0 0;line-height:1.9">Pending বুকিং: <b>'+pend+'</b><br>যাচাই বাকি পেমেন্ট: <b>'
   +db.bookings.filter(function(b){return b.payment==='Pending verification'}).length+'</b><br>সাপোর্ট টিকিট: <b>'+db.tickets.length+'</b></p>'
   +'</div></div>'}
+ else if(atab==='crm'){h+=crmAdmin()}
  else if(FIELDS[atab]){
   var list=db[atab];
   h+='<div class="tb-panel" style="margin-bottom:20px"><h3>'+(editing?'সম্পাদনা করুন':'নতুন যোগ করুন')+'</h3><div class="tb-f2">'
@@ -3560,6 +4252,7 @@ function renderAdmin(){
     else if(kind==='gallery')db.settings.gallery=(db.settings.gallery||[]).concat(url);
     save();logAct(kind==='heroMain'?'হিরোর ছবি বদলেছেন':kind==='gallery'?'গ্যালারিতে ছবি যোগ করেছেন':'স্লাইডারের ছবি বদলেছেন');
     try{renderAll()}catch(e){}renderAdmin()})})});
+ if(atab==='crm')crmBind();
  var txs=$('tx-search');
  if(txs)txs.addEventListener('input',function(){
   var q=txs.value.trim();
@@ -4022,6 +4715,14 @@ document.addEventListener('click',function(e){
    else if(act==='tkDone')API.tkDone(+a);
    else if(act==='saveSettings')API.saveSettings();
    else if(act==='exportJson')API.exportJson();
+   else if(act==='crmPreset')crmPreset(a);
+   else if(act==='crmApply')crmApply();
+   else if(act==='crmMetric')crmMetricSet(a);
+   else if(act==='crmSeg')crmSegSet(a);
+   else if(act==='crmTip')crmTip(el);
+   else if(act==='crmNoteSave')crmNoteSave(a);
+   else if(act==='crmCsv')crmCsv();
+   else if(act==='crmPrint')crmPrint();
    if(adminUser)logAdminAct(act,a,b);
    return;
   }

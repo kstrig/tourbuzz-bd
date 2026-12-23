@@ -1064,6 +1064,15 @@ html[lang="bn"] .tb-sample-body h3{font-family:'Noto Serif Bengali',serif}
 .tb-acontent{padding:20px 22px 70px;max-width:1240px;width:100%;margin:0 auto}
 .tb-anote{background:#FBF3DC;border:1px solid #E4CF96;color:#6B5312;border-radius:14px;padding:11px 15px;font-size:14px;
  font-weight:600;line-height:1.65;margin-bottom:18px}
+.tb-dbup{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:11px}
+.tb-dbup .tb-btn{min-height:48px;padding:10px 22px;font-size:16px;font-weight:700}
+.tb-dbup .tb-btn[disabled]{opacity:.65;cursor:wait}
+.tb-dbup-msg{font-size:14px;font-weight:700;line-height:1.55}
+.tb-dbup-msg.ok{color:#1E7A46}
+.tb-dbup-msg.bad{color:#B3261E}
+html[data-theme="black"] .tb-dbup-msg.ok{color:#7FD6A4}
+html[data-theme="black"] .tb-dbup-msg.bad{color:#FF9D94}
+@media(max-width:639px){.tb-dbup .tb-btn{flex:1 1 100%}.tb-dbup-msg{flex:1 1 100%}}
 .tb-hello{background:linear-gradient(135deg,#0E3B2A,#1E5B41);color:#FFF8E8;border-radius:20px;padding:22px;margin-bottom:18px;
  display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
 .tb-hello h3{margin:0 0 4px;font-size:23px;color:#fff}
@@ -2156,6 +2165,8 @@ var SB_LISTS=Object.keys(SB_KINDS);
 var cloudKnown={},cloudReady=false,cloudLoaded=false,cloudFullLoaded=false;
 var cloudLastFetch=0,cloudPushTimer=null,cloudPushing=false,cloudAgain=false;
 var SYNC={state:'idle',at:0};
+/* manual "ডাটাবেস আপডেট করুন" button state (Admin note bar) */
+var DBUP={busy:false,msg:'',ok:null,at:0};
 function sbFetch(path,method,body,prefer,keep){
  var o={method:method||'GET',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'}};
  if(prefer)o.headers.Prefer=prefer;
@@ -2262,6 +2273,14 @@ function setSync(st){SYNC.state=st;if(st==='saved')SYNC.at=Date.now();paintSync(
 function scheduleSync(){
  if(cloudPushTimer)clearTimeout(cloudPushTimer);
  cloudPushTimer=setTimeout(cloudPush,700)}
+/* lets the manual update button wait for a push to finish */
+var cloudPushWaiters=[];
+function flushPushWaiters(ok){var w=cloudPushWaiters;cloudPushWaiters=[];
+ w.forEach(function(f){f(ok)})}
+function cloudPushWait(){return new Promise(function(res){cloudPushWaiters.push(res)})}
+function cloudPushNow(){
+ if(cloudPushTimer){clearTimeout(cloudPushTimer);cloudPushTimer=null}
+ var p=cloudPushWait();cloudPush();return p}
 function cloudPush(){
  cloudPushTimer=null;
  if(cloudPushing){cloudAgain=true;return}
@@ -2290,14 +2309,16 @@ function cloudPush(){
     jobs.push(sbFetch('/site_data','POST',
      {id:'main',data:shared,updated_at:new Date().toISOString()},
      'resolution=merge-duplicates').then(function(){cloudKnown.__main=sjson}))}}
- if(!jobs.length)return;
+ if(!jobs.length){flushPushWaiters(true);return}
  cloudPushing=true;setSync('saving');
  Promise.all(jobs).then(function(){
   cloudPushing=false;setSync('saved');
   if(cloudAgain){cloudAgain=false;scheduleSync()}
+  else flushPushWaiters(true)
  },function(){
   cloudPushing=false;setSync('offline');
-  if(cloudAgain){cloudAgain=false;scheduleSync()}})}
+  if(cloudAgain){cloudAgain=false;scheduleSync()}
+  else flushPushWaiters(false)})}
 function cloudMerge(mainRow,rows,full){
  var changed=false;
  if(mainRow&&mainRow.data&&mainRow.data.packages){
@@ -2392,8 +2413,9 @@ function cloudLoad(){
   /* push whatever only this device has: old local orders migrate up,
      and the first Admin login seeds the shared site state */
   scheduleSync();
+  return true;
  },function(){
-  cloudReady=true;setSync('offline')})}
+  cloudReady=true;setSync('offline');return false})}
 function cloudStart(){
  ensureRecIds();
  cloudLoad();
@@ -2408,6 +2430,43 @@ function cloudMaybeRefresh(){
  if(['dash','crm','bookings','requests','reviews','customers','newsletter','profile'].indexOf(atab)<0)return;
  if(Date.now()-cloudLastFetch<20000)return;
  cloudLoad()}
+/* ===== "ডাটাবেস আপডেট করুন" — manual two-way sync (like Rutab) =====
+   Push this device's edits up first (so nothing local is lost), then pull
+   the latest shared state + bookings from Supabase, then push back
+   anything only this device has. Also wakes the database up. */
+function dbUpTime(at){
+ return new Date(at).toLocaleString('bn-BD',
+  {day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}
+function dbUpMsgText(){
+ var t=DBUP.msg;
+ var at=DBUP.at||SYNC.at;
+ if(at)t+=(t?' · ':'')+'শেষ আপডেট: '+dbUpTime(at);
+ return t}
+function paintDbUpdate(){
+ var b=$('tb-dbupdate'),m=$('tb-dbupdate-msg');
+ if(b){b.disabled=!!DBUP.busy;
+  b.textContent=DBUP.busy?'আপডেট হচ্ছে…':'ডাটাবেস আপডেট করুন'}
+ if(m){m.textContent=dbUpMsgText();
+  m.className='tb-dbup-msg'+(DBUP.ok===true?' ok':DBUP.ok===false?' bad':'')}}
+function dbUpdateNow(){
+ if(DBUP.busy)return;
+ DBUP.busy=true;DBUP.msg='ডাটাবেস আপডেট হচ্ছে…';DBUP.ok=null;paintDbUpdate();
+ cloudPushNow().then(function(){
+  return cloudLoad();
+ }).then(function(pulled){
+  if(!pulled)throw new Error('pull failed');
+  return cloudPushNow();
+ }).then(function(pushed){
+  if(!pushed)throw new Error('push failed');
+  DBUP.busy=false;DBUP.ok=true;DBUP.at=Date.now();
+  DBUP.msg='ডাটাবেস আপডেট হয়েছে ✓';
+  try{renderAll()}catch(e){}
+  try{renderAdmin()}catch(e){paintDbUpdate()}
+ },function(){
+  DBUP.busy=false;DBUP.ok=false;
+  DBUP.msg='আপডেট হয়নি — ইন্টারনেট চেক করে আবার চাপ দিন।';
+  paintDbUpdate();
+ })}
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function tk(n){return '৳'+Number(n||0).toLocaleString('en-IN')}
@@ -4363,7 +4422,8 @@ function logAdminAct(act,a,b){
   tkDone:'সাপোর্ট টিকিট বন্ধ করেছেন',saveSite:'ওয়েবসাইটের লেখা সেভ করেছেন',
   logoReset:'আসল লোগো ফিরিয়ে এনেছেন',saveSocial:'যোগাযোগ ও সোশ্যাল সেভ করেছেন',
   csv:'বুকিং CSV নামিয়েছেন',saveSettings:'সেটিংস সেভ করেছেন',
-  exportJson:'ব্যাকআপ নামিয়েছেন',loginToggle:'অর্ডারের আগে লগইন সেটিং বদলেছেন'};
+  exportJson:'ব্যাকআপ নামিয়েছেন',loginToggle:'অর্ডারের আগে লগইন সেটিং বদলেছেন',
+  dbUpdate:'ডাটাবেস আপডেট করেছেন'};
  if(act==='rv'){logAct(b==='approved'?'রিভিউ প্রকাশ করেছেন':'রিভিউ লুকিয়েছেন');return}
  if(act==='itemToggle'){logAct('আইটেম দেখানো/লুকানো বদলেছেন',tabLabel(atab));return}
  if(act==='secToggle'){logAct('সেকশন দেখানো/লুকানো বদলেছেন',a);return}
@@ -4419,7 +4479,9 @@ function renderAdmin(){
  +'<small>'+esc(adminUser.name)+' · '+esc(ROLELABEL[adminUser.role])+'</small></div>'
  +(atab==='profile'?'':'<div class="acts"><button class="tb-btn ghost small" data-act="atab" data-a="profile">আমার প্রোফাইল</button></div>')
  +'</div>'
- +'<div class="tb-acontent"><div class="tb-anote"><span id="tb-sync-dot" style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#1E7A46;margin-right:7px;vertical-align:1px"></span><b id="tb-sync">'+esc(syncText())+'</b><br>অনলাইন ডেটাবেস যুক্ত আছে — এখানে যা বদলাবেন, সব ডিভাইসে সবার জন্য বদলে যাবে। কাস্টমারের বুকিং ও অর্ডারও সরাসরি এখানেই আসবে। তবু মাঝে মাঝে ব্যাকআপ নামিয়ে রাখুন।</div>';
+ +'<div class="tb-acontent"><div class="tb-anote"><span id="tb-sync-dot" style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#1E7A46;margin-right:7px;vertical-align:1px"></span><b id="tb-sync">'+esc(syncText())+'</b><br>অনলাইন ডেটাবেস যুক্ত আছে — এখানে যা বদলাবেন, সব ডিভাইসে সবার জন্য বদলে যাবে। কাস্টমারের বুকিং ও অর্ডারও সরাসরি এখানেই আসবে। তবু মাঝে মাঝে ব্যাকআপ নামিয়ে রাখুন।'
+ +'<div class="tb-dbup"><button type="button" class="tb-btn gold" id="tb-dbupdate" data-act="dbUpdate"'+(DBUP.busy?' disabled':'')+'>'+(DBUP.busy?'আপডেট হচ্ছে…':'ডাটাবেস আপডেট করুন')+'</button>'
+ +'<span class="tb-dbup-msg'+(DBUP.ok===true?' ok':DBUP.ok===false?' bad':'')+'" id="tb-dbupdate-msg" role="status" aria-live="polite">'+esc(dbUpMsgText())+'</span></div></div>';
  if(atab==='dash'){
   var rev=db.bookings.filter(function(b){return b.status==='Confirmed'}).reduce(function(s,b){return s+(+b.total||0)},0);
   var pend=db.bookings.filter(function(b){return b.status==='Pending'}).length;
@@ -4937,6 +4999,7 @@ saveSettings:function(){if(!can('settings'))return;
    return v})}
  save();try{renderAll()}catch(e){}$('s-msg').innerHTML='<span class="tb-ok">সেভ হয়েছে।</span>'},
 exportJson:function(){if(!can('settings'))return;download('tourbuzz-bd-backup.json',JSON.stringify(db,null,2))},
+dbUpdate:function(){if(!adminUser)return;dbUpdateNow()},
 csv:function(){var rows=[['Booking ID','Package','Date','Name','Phone','Adults','Kids','Total','Advance','Method','TrxID','Payment','Status']];
  db.bookings.forEach(function(b){rows.push([b.id,b.pkg,b.date,b.name,b.phone,b.adults,b.kids,b.total,b.advance,b.method,b.trx,b.payment,b.status])});
  download('tourbuzz-bookings.csv','\ufeff'+rows.map(function(r){return r.map(function(c){return '"'+String(c==null?'':c).replace(/"/g,'""')+'"'}).join(',')}).join('\n'),'text/csv')}
@@ -5014,6 +5077,7 @@ document.addEventListener('click',function(e){
    else if(act==='tkDone')API.tkDone(+a);
    else if(act==='saveSettings')API.saveSettings();
    else if(act==='exportJson')API.exportJson();
+   else if(act==='dbUpdate')API.dbUpdate();
    else if(act==='crmPreset')crmPreset(a);
    else if(act==='crmApply')crmApply();
    else if(act==='crmMetric')crmMetricSet(a);

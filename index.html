@@ -1883,18 +1883,6 @@ html[data-theme="black"] .tb-alogin-card .lg{background:rgba(248,245,237,.94)!im
 <a href="#packages" data-txkey="toolPkg">ট্যুর প্যাকেজ</a><a href="#planner" data-txkey="toolPlanner">কাস্টম ট্যুর</a><a href="#blog" data-txkey="toolBlog">ভ্রমণ ব্লগ</a><button type="button" data-act="account" data-txkey="toolAccount">আমার অ্যাকাউন্ট</button><button type="button" data-act="wishlist"><span data-txkey="toolWish">উইশলিস্ট</span> <span id="tb-wishcount"></span></button>
 </nav>
 
-<section class="tb-wrap" id="search" aria-label="ট্যুর খুঁজুন"><div class="tb-search">
-<h3 data-txkey="searchTitle">আপনার ট্যুর খুঁজুন</h3>
-<div class="tb-grid-form">
-<div><label for="f-q" data-txkey="searchQ">জায়গা বা প্যাকেজের নাম</label><input id="f-q" data-txph="searchQPh" placeholder="যেমন: সাজেক"></div>
-<div><label for="f-dest" data-txkey="searchDest">গন্তব্য</label><select id="f-dest"><option value="">সব গন্তব্য</option></select></div>
-<div><label for="f-budget" data-txkey="searchBudget">বাজেট (জনপ্রতি)</label><select id="f-budget"><option value="" data-txkey="budgetAny">যেকোনো বাজেট</option><option value="1600" data-txkey="budget1">৳১,৬০০ পর্যন্ত</option><option value="3000" data-txkey="budget2">৳৩,০০০ পর্যন্ত</option><option value="4500" data-txkey="budget3">৳৪,৫০০ পর্যন্ত</option><option value="99999" data-txkey="budget4">৳৪,৫০০+</option></select></div>
-<div><label for="f-dur" data-txkey="searchDur">সময়কাল</label><select id="f-dur"><option value="" data-txkey="durAll">সব</option><option value="day" data-txkey="durDay">২ রাত ১ দিন</option><option value="relax" data-txkey="durRelax">৩ রাত ২ দিন</option></select></div>
-<div><label for="f-people" data-txkey="searchPeople">ভ্রমণকারী</label><input id="f-people" data-txph="searchPeoplePh" type="number" min="1" max="60" placeholder="কতজন"></div>
-<div><label for="f-sort" data-txkey="searchSort">সাজান</label><select id="f-sort"><option value="pop" data-txkey="sortPop">জনপ্রিয় আগে</option><option value="low" data-txkey="sortLow">দাম: কম থেকে বেশি</option><option value="high" data-txkey="sortHigh">দাম: বেশি থেকে কম</option><option value="new" data-txkey="sortNew">নতুন আগে</option></select></div>
-<div style="display:flex;align-items:end"><button class="tb-btn gold" style="width:100%" data-act="search" data-txkey="searchBtn">খুঁজুন</button></div>
-<div style="display:flex;align-items:end"><button class="tb-btn" style="width:100%;background:transparent;border-color:#B99A5B;color:#F8F5ED" data-act="resetSearch" data-txkey="resetBtn">সব দেখুন</button></div>
-</div></div></section>
 
 <section class="tb-sec tb-wrap" id="highlights">
 <div class="tb-eyebrow" data-txkey="eye_highlights">Featured Destinations</div><h2>বাংলাদেশের সেরা গন্তব্য</h2>
@@ -2182,6 +2170,18 @@ function removeChildSystem(){
  var tx=(db.settings&&db.settings.text)||{};
  delete tx.kidsL;
  if(tx.adultsL==='প্রাপ্তবয়স্ক')delete tx.adultsL}
+/* Search/filter box removed completely (Delowar via Boss, 2026-12-27):
+   the "আপনার ট্যুর খুঁজুন" box is gone from the homepage on every device.
+   Saved/cloud site_data loses its section toggle and texts, so it can
+   never come back. The "আমাদের ট্যুর গুলো দেখুন" hero button stays. */
+function removeSearchSystem(){
+ db.settings=db.settings||{};
+ if(db.settings.hide)delete db.settings.hide.search;
+ var tx=db.settings.text||{};
+ ['searchTitle','searchQ','searchQPh','searchDest','destAll','searchBudget',
+  'budgetAny','budget1','budget2','budget3','budget4','searchDur','durAll',
+  'durDay','durRelax','searchPeople','searchPeoplePh','searchSort','sortPop',
+  'sortLow','sortHigh','sortNew','searchBtn','resetBtn'].forEach(function(k){delete tx[k]})}
 /* ===== Online database (Supabase) — Boss, 2026-12-23 =====
    The whole site is online now:
    - site_data row "main" holds everything Admin edits (packages, texts,
@@ -2374,7 +2374,7 @@ function cloudMerge(mainRow,rows,full){
   if(db.settings.contact.email==null)db.settings.contact.email='mddelowarhosain227@gmail.com';
   if(!Array.isArray(db.settings.adminUsers)||!db.settings.adminUsers.length)
    db.settings.adminUsers=[{id:'u-owner',name:'Admin',role:'owner',phone:'01850599232',email:'mddelowarhosain227@gmail.com',pass:'h1:d25b71f40280d936dfbbace6f87c78b1b35663bd8ad998b7821731412e413efa'}];
-  migrateFbPage();removeChildSystem();
+  migrateFbPage();removeChildSystem();removeSearchSystem();
   cloudKnown.__main=JSON.stringify(sharedState());
   changed=true}
  ensureRecIds();
@@ -2686,7 +2686,7 @@ if(db.settings.contact.phone==null)db.settings.contact.phone='01850599232';
 if(db.settings.contact.email==null)db.settings.contact.email='mddelowarhosain227@gmail.com';
 if(db.settings.contact.office==null)db.settings.contact.office='কাশিপুর, বড় মসজিদ মার্কেট, ফতুল্লা, নারায়ণগঞ্জ';
 db.settings.social=db.settings.social||{};
-migrateFbPage();removeChildSystem();
+migrateFbPage();removeChildSystem();removeSearchSystem();
 /* ===== Admin team, roles & custom permissions (Boss, 2026-12-23) =====
    Login = mobile number OR Gmail + password (eye icon shows the password).
    Each member's permissions are ticked one by one in Admin > টিম ও রোল;
@@ -2888,7 +2888,6 @@ var SECTIONS=[
  ['heroOffer','হিরো অফার কার্ড','.tb-offer-card','ডিফল্ট বন্ধ — চাইলে চালু করুন'],
  ['welcome','স্বাগতম অ্যানিমেশন','.tb-welcome',''],
  ['tools','দ্রুত মেনু (প্যাকেজ, বুকিং, অ্যাকাউন্ট)','.tb-tools',''],
- ['search','ট্যুর খোঁজা','#search',''],
  ['highlights','সেরা গন্তব্য','#highlights',''],
  ['cats','কেমন ভ্রমণ চান','#cats',''],
  ['featured','ফিচার্ড, জনপ্রিয় ও নতুন','#featured',''],
@@ -2950,24 +2949,10 @@ var TEXTGROUPS=[
  ['hlSundarbans','হিরো গন্তব্য: সুন্দরবন','Sundarbans'],['hlSundarbansSub','সুন্দরবনের নিচের লেখা','Mangrove Wilderness'],
  ['fbTitle','Facebook বাটনের লেখা','আমাদের Facebook পেজ ঘুরে দেখুন'],
  ['fbSub','Facebook বাটনের নিচের লেখা','নতুন ট্যুর, ছবি আর অফার সবার আগে ওখানেই']]],
-['দ্রুত মেনু ও ট্যুর খোঁজা',[
+['দ্রুত মেনু',[
  ['toolPkg','দ্রুত মেনু: প্যাকেজ','ট্যুর প্যাকেজ'],['toolPlanner','দ্রুত মেনু: কাস্টম ট্যুর','কাস্টম ট্যুর'],
  ['toolBlog','দ্রুত মেনু: ব্লগ','ভ্রমণ ব্লগ'],['toolAccount','দ্রুত মেনু: অ্যাকাউন্ট','আমার অ্যাকাউন্ট'],
- ['toolWish','দ্রুত মেনু: উইশলিস্ট','উইশলিস্ট'],
- ['searchTitle','খোঁজার শিরোনাম','আপনার ট্যুর খুঁজুন'],
- ['searchQ','লেবেল: জায়গা বা প্যাকেজ','জায়গা বা প্যাকেজের নাম'],
- ['searchQPh','উদাহরণ লেখা (জায়গা)','যেমন: সাজেক','ph'],
- ['searchDest','লেবেল: গন্তব্য','গন্তব্য'],['destAll','সব গন্তব্য অপশন','সব গন্তব্য'],
- ['searchBudget','লেবেল: বাজেট','বাজেট (জনপ্রতি)'],['budgetAny','বাজেট: যেকোনো','যেকোনো বাজেট'],
- ['budget1','বাজেট অপশন ১','৳১,৬০০ পর্যন্ত'],['budget2','বাজেট অপশন ২','৳৩,০০০ পর্যন্ত'],
- ['budget3','বাজেট অপশন ৩','৳৪,৫০০ পর্যন্ত'],['budget4','বাজেট অপশন ৪','৳৪,৫০০+'],
- ['searchDur','লেবেল: সময়কাল','সময়কাল'],['durAll','সময়কাল: সব','সব'],
- ['durDay','সময়কাল: ডে ট্যুর','২ রাত ১ দিন'],['durRelax','সময়কাল: রিল্যাক্স','৩ রাত ২ দিন'],
- ['searchPeople','লেবেল: ভ্রমণকারী','ভ্রমণকারী'],['searchPeoplePh','উদাহরণ লেখা (কতজন)','কতজন','ph'],
- ['searchSort','লেবেল: সাজান','সাজান'],['sortPop','সাজান: জনপ্রিয়','জনপ্রিয় আগে'],
- ['sortLow','সাজান: দাম কম','দাম: কম থেকে বেশি'],['sortHigh','সাজান: দাম বেশি','দাম: বেশি থেকে কম'],
- ['sortNew','সাজান: নতুন','নতুন আগে'],
- ['searchBtn','খুঁজুন বাটন','খুঁজুন'],['resetBtn','সব দেখুন বাটন','সব দেখুন']]],
+ ['toolWish','দ্রুত মেনু: উইশলিস্ট','উইশলিস্ট']]],
 ['সেকশনের শিরোনাম ও পরিচিতি',[
  ['eye_highlights','গন্তব্য: উপরের ছোট লেখা','Featured Destinations'],['head_highlights','গন্তব্য: শিরোনাম','বাংলাদেশের সেরা গন্তব্য'],
  ['sub_highlights','গন্তব্য: পরিচিতি','মেঘের পাহাড় থেকে প্রবাল দ্বীপ — প্রতিটি জায়গায় চাপ দিলে আসল ছবি, দেখার জায়গা, সেরা সময় আর সংশ্লিষ্ট প্যাকেজ দেখতে পাবেন।','area'],
@@ -3258,7 +3243,8 @@ function card(p){
  var msg='আসসালামু আলাইকুম ভাই, আমি "'+p.name+'" প্যাকেজটি বুকিং করতে চাই।\nসময়কাল: '+p.dur+'\nজনপ্রতি: '+tk(p.price)+'\nযাত্রা: বৃহস্পতিবার রাত, ঢাকা সায়েদাবাদ থেকে। বিস্তারিত জানাবেন প্লিজ।';
  return '<article class="tb-card clickable" data-pkg="'+p.id+'"><div class="ph"><img loading="lazy" src="'+esc(p.img)+'" alt="'+esc(p.name)+' — আসল ছবি"><span class="tb-tag">'+esc(p.cat==='day'?T('cardDayTag','ডে ট্যুর'):T('cardRelaxTag','রিল্যাক্স ট্যুর'))+'</span><button type="button" class="tb-wish'+(wish?' on':'')+'" aria-label="উইশলিস্ট" data-wish="'+p.id+'">'+(wish?'♥':'♡')+'</button></div><div class="bd"><h3>'+esc(p.name)+'</h3><div class="tb-meta">'+esc(p.dur)+' · সায়েদাবাদ, ঢাকা থেকে</div><div>'+starLine(p)+'</div><p class="tb-desc">'+esc(p.desc)+'<br><span style="font-size:13.5px">✓ '+esc(p.included||'')+'</span></p>'+(p.couple?'<div><span class="tb-couple-chip">💥 কাপল টোটাল: '+tk(p.couple)+'</span></div>':'')+'<div class="tb-price">'+tk(p.price)+' <small>'+esc(T('cardPerPerson','/ জনপ্রতি · হিডেন চার্জ নেই'))+'</small></div><div class="tb-row"><button type="button" class="tb-btn ghost" data-open="'+p.id+'">'+esc(T('cardDetails','বিস্তারিত'))+'</button><button type="button" class="tb-btn" data-book="'+p.id+'">'+esc(T('cardBook','বুকিং করুন'))+'</button></div></div></article>'}
 function filtered(){
- var q=(window.TBQ?TBQ(($('f-q').value||'').trim()):($('f-q').value||'').trim()),dest=$('f-dest').value,b=$('f-budget').value,dur=$('f-dur').value,pp=+$('f-people').value||0,sort=$('f-sort').value;
+ var fv=function(i){var e=$(i);return e?e.value:''};
+ var qRaw=(fv('f-q')||'').trim(),q=window.TBQ?TBQ(qRaw):qRaw,dest=fv('f-dest'),b=fv('f-budget'),dur=fv('f-dur'),pp=+fv('f-people')||0,sort=fv('f-sort')||'pop';
  var a=db.packages.filter(function(p){
   if(p.hidden)return false;
   if(cat!=='all'&&p.cat!==cat)return false;
@@ -3290,7 +3276,7 @@ function renderAll(){ try{applySite()}catch(x){}
  var sv=db.services.filter(vis);
  $('tb-services').innerHTML=sv.map(function(s){return '<button class="tb-cat" data-act="go" data-a="'+esc(s.go||'planner')+'"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#164734" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></svg><b>'+esc(s.name)+'</b><p>'+esc(s.desc||'')+'</p></button>'}).join('');
  var dests=[];db.packages.filter(vis).forEach(function(p){if(dests.indexOf(p.dest)<0)dests.push(p.dest)});
- $('f-dest').innerHTML='<option value="">'+esc(T('destAll','সব গন্তব্য'))+'</option>'+dests.map(function(d){return '<option>'+esc(d)+'</option>'}).join('');
+ if($('f-dest'))$('f-dest').innerHTML='<option value="">'+esc(T('destAll','সব গন্তব্য'))+'</option>'+dests.map(function(d){return '<option>'+esc(d)+'</option>'}).join('');
  $('tb-blog').innerHTML=db.blog.filter(vis).map(function(b){return '<article class="tb-card clickable" data-act="blog" data-a="'+b.id+'"><div class="ph"><img loading="lazy" src="'+esc(b.img)+'" alt="'+esc(b.title)+'"></div><div class="bd"><h3>'+esc(b.title)+'</h3><p class="tb-desc">'+esc((b.text||'').slice(0,130))+'…</p><button class="tb-btn ghost small" data-act="blog" data-a="'+b.id+'">পুরোটা পড়ুন</button></div></article>'}).join('');
  var rv=db.reviews.filter(function(r){return r.status==='approved'});
  $('tb-reviews').innerHTML=rv.length?'<div class="tb-cards">'+rv.map(function(r){return '<div class="tb-panel"><div style="color:#B99A5B;font-size:20px">'+'★'.repeat(r.stars)+'☆'.repeat(5-r.stars)+'</div><p style="line-height:1.7">'+esc(r.text)+'</p><b>'+esc(r.name)+'</b>'+(r.tour?' <span style="color:#77725f">· '+esc(r.tour)+'</span>':'')+'</div>'}).join('')+'</div>':'<div class="tb-empty">এখনো কোনো রিভিউ প্রকাশিত হয়নি। আমাদের সঙ্গে ঘুরে এসে থাকলে নিচে আপনার অভিজ্ঞতা লিখুন।</div>';
@@ -3550,7 +3536,7 @@ function init(){
  try{renderAll()}catch(x){}
  try{cloudStart()}catch(x){}
  try{countVisitors()}catch(x){}
- ['f-q','f-dest','f-budget','f-dur','f-people','f-sort'].forEach(function(i){var f=function(){shown=6;renderPkgs()};$(i).addEventListener('input',f);$(i).addEventListener('change',f)});
+ ['f-q','f-dest','f-budget','f-dur','f-people','f-sort'].forEach(function(i){var e=$(i);if(!e)return;var f=function(){shown=6;renderPkgs()};e.addEventListener('input',f);e.addEventListener('change',f)});
 
  $('tb-modal').addEventListener('click',function(e){if(e.target===this)closeModal()});
  $('tb-planform').addEventListener('focusin',function(e){
@@ -4688,7 +4674,7 @@ function renderAdmin(){
   r.readAsDataURL(file)});
  paintSync();
  var imp=$('s-import');
- if(imp)imp.addEventListener('change',function(){var f=imp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d.packages)throw 0;db=d;migrateFbPage();removeChildSystem();save();logAct('ব্যাকআপ ইমপোর্ট করেছেন');renderAll();renderAdmin()}catch(e){$('s-ierr').textContent='ফাইলটি ঠিক ব্যাকআপ নয়।'}};r.readAsText(f)})}
+ if(imp)imp.addEventListener('change',function(){var f=imp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d.packages)throw 0;db=d;migrateFbPage();removeChildSystem();removeSearchSystem();save();logAct('ব্যাকআপ ইমপোর্ট করেছেন');renderAll();renderAdmin()}catch(e){$('s-ierr').textContent='ফাইলটি ঠিক ব্যাকআপ নয়।'}};r.readAsText(f)})}
 function download(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'application/json'}));a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}
 var API={
 go:go,goHome:goHome,galSet:galSet,galMove:galMove,
@@ -4730,7 +4716,7 @@ view:function(v){curView=v;document.querySelectorAll('#tb-vtabs button').forEach
 setCat:function(c){cat=c;shown=6;document.querySelectorAll('#tb-tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.cat===c)});renderPkgs()},
 catGo:function(c){if(c==='day'||c==='relax'){this.setCat(c);go('packages')}else go('planner')},
 search:function(scroll){shown=6;renderPkgs();if(scroll)go('packages')},
-resetSearch:function(){['f-q','f-people'].forEach(function(i){$(i).value=''});['f-dest','f-budget','f-dur'].forEach(function(i){$(i).value=''});$('f-sort').value='pop';this.setCat('all')},
+resetSearch:function(){['f-q','f-people','f-dest','f-budget','f-dur'].forEach(function(i){var e=$(i);if(e)e.value=''});var so=$('f-sort');if(so)so.value='pop';this.setCat('all')},
 more:function(){shown+=6;renderPkgs()},
 wish:function(id){var i=db.wishlist.indexOf(id);if(i>-1)db.wishlist.splice(i,1);else db.wishlist.push(id);save();renderPkgs();renderView()},
 showWishlist:function(){var a=db.wishlist.map(pkg).filter(function(p){return p&&!p.hidden});

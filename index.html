@@ -526,9 +526,9 @@ header{animation:tbDrop .7s cubic-bezier(.22,1,.36,1) both}
 
 /* animated real-number counters */
 .tb-counters{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:8px 0 24px}
-.tb-counter{background:#164734;color:#F8F5ED;border:1px solid #B99A5B;border-radius:18px;padding:22px 10px 18px;text-align:center;box-shadow:0 16px 34px rgba(22,71,52,.18)}
-.tb-counter b{display:block;font-size:clamp(28px,4.4vw,42px);line-height:1.15;font-weight:800;color:#E7C87E;font-variant-numeric:tabular-nums}
-.tb-counter span{display:block;margin-top:4px;font-size:15px;font-weight:600;color:#E9E1D2}
+.tb-counter{background:linear-gradient(150deg,#1B5A3E,#123F2E);color:#FFFFFF;border:1.5px solid #E7C87E;border-radius:18px;padding:22px 10px 18px;text-align:center;box-shadow:0 16px 34px rgba(22,71,52,.18)}
+.tb-counter b{display:block;font-size:clamp(28px,4.4vw,42px);line-height:1.15;font-weight:800;color:#FFD76A;text-shadow:0 2px 14px rgba(255,215,106,.45);font-variant-numeric:tabular-nums}
+.tb-counter span{display:block;margin-top:4px;font-size:15px;font-weight:700;color:#FFFFFF}
 @media(max-width:639px){.tb-counters{grid-template-columns:1fr 1fr;gap:10px}.tb-counter{padding:18px 8px 14px}}
 
 @media(prefers-reduced-motion:reduce){
@@ -736,19 +736,6 @@ html[lang="en"] .tb-hero-title h1{color:#123F2E;text-shadow:none}
 #tb-fb-below .go{flex:none;color:#1877F2;display:inline-flex}
 #tb-fb-below small{display:block;font-weight:600;font-size:13px;color:#77725f}
 @media(max-width:639px){#tb-fb-below{padding:18px 14px 0}#tb-fb-below a{font-size:15.5px;padding-right:16px}}
-/* "আমাদের ট্যুর গুলো দেখুন" hero button (Delowar via Boss, 2026-12-27) */
-.tb-hero-tours{display:flex;justify-content:center;width:100%;margin-top:8px;pointer-events:none;animation:tbPop .7s 1.05s cubic-bezier(.22,1,.36,1) both}
-.tb-hero-tours .tb-tours-btn{pointer-events:auto;display:inline-flex;align-items:center;gap:12px;max-width:100%;min-height:62px;padding:9px 22px 9px 10px;border-radius:999px;border:1.5px solid rgba(255,253,247,.9);background:linear-gradient(135deg,#D3B06A,#B99A5B 48%,#96762F);color:#17233B;font-family:'Hind Siliguri',sans-serif;font-weight:700;font-size:19px;line-height:1.25;text-align:left;cursor:pointer;box-shadow:0 16px 34px rgba(90,66,20,.38),inset 0 1px 0 rgba(255,255,255,.6);transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s ease,filter .15s ease}
-.tb-hero-tours .tb-tours-btn:hover{transform:translateY(-3px);box-shadow:0 22px 42px rgba(90,66,20,.42),inset 0 1px 0 rgba(255,255,255,.6);filter:brightness(1.04)}
-.tb-hero-tours .tb-tours-btn:focus-visible{outline:3px solid #164734;outline-offset:3px}
-.tb-tours-ic{flex:none;width:44px;height:44px;border-radius:50%;background:#164734;color:#F8F5ED;display:inline-flex;align-items:center;justify-content:center}
-.tb-tours-ic svg{width:25px;height:25px}
-.tb-tours-txt{display:flex;flex-direction:column;min-width:0}
-.tb-tours-txt small{font-size:13px;font-weight:600;color:rgba(23,35,59,.8);line-height:1.4}
-.tb-tours-chev{flex:none;display:inline-flex;color:#164734;animation:tbToursBounce 1.8s ease-in-out infinite}
-@keyframes tbToursBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
-@media(max-width:639px){.tb-hero-tours{margin-top:6px}.tb-hero-tours .tb-tours-btn{font-size:17.5px;min-height:58px;padding:8px 18px 8px 8px;gap:10px}.tb-tours-ic{width:40px;height:40px}.tb-tours-txt small{font-size:12.5px}}
-@media(prefers-reduced-motion:reduce){.tb-hero-tours,.tb-tours-chev{animation:none}}
 @media(min-width:640px) and (max-width:860px){
  .variant-tablet header>div{gap:7px}
  .variant-tablet header nav{gap:8px}
@@ -913,8 +900,9 @@ html[data-theme] .tb-map-info p,html[data-theme] .tb-locline{color:var(--th-mute
 html[data-theme] .tb-locline button{color:var(--th-primary)}
 html[data-theme] .tb-sheet,html[data-theme] .tb-admin{background:var(--th-bg)!important}
 html[data-theme] .tb-x{background:var(--th-primary)!important;color:var(--th-primary-ink)!important}
-html[data-theme] .tb-counter b{color:var(--th-primary)!important}
-html[data-theme] .tb-counter span{color:var(--th-muted)}
+html[data-theme] .tb-counter{background:linear-gradient(150deg,#1B5A3E,#123F2E)!important;border-color:#E7C87E!important}
+html[data-theme] .tb-counter b{color:#FFD76A!important}
+html[data-theme] .tb-counter span{color:#FFFFFF!important}
 html[data-theme] #tb-fb-below a{background:var(--th-surface)!important;border-color:var(--th-border)!important;color:var(--th-ink)!important}
 html[data-theme] #tb-fb-below small{color:var(--th-muted)}
 html[data-theme] .tb-lang button{color:var(--th-ink)}
@@ -1344,10 +1332,10 @@ html[data-theme="black"] .tb-sample-list li,html[data-theme="black"] .tb-role-ca
 html[data-theme="black"] .tb-map-info p,html[data-theme="black"] .tb-maphelp p{color:#D8D0BC!important}
 html[data-theme="black"] .tb small,html[data-theme="black"] .tb-sheet small,html[data-theme="black"] .tb-admin small,
 html[data-theme="black"] .tb-meta,html[data-theme="black"] .tb-price small,html[data-theme="black"] .tb-kv small,
-html[data-theme="black"] .tb-counter span,html[data-theme="black"] .tb-recent .r small{color:#C9C2AE!important}
+html[data-theme="black"] .tb-recent .r small{color:#C9C2AE!important}
 html[data-theme="black"] .tb-eyebrow,html[data-theme="black"] .tb-meta,html[data-theme="black"] .text-antique-gold,
 html[data-theme="black"] .tb-stars,html[data-theme="black"] .tb-map-info small{color:#E7C87E!important}
-html[data-theme="black"] .tb-price,html[data-theme="black"] .tb-counter b,html[data-theme="black"] .tb-sum b,
+html[data-theme="black"] .tb-price,html[data-theme="black"] .tb-sum b,
 html[data-theme="black"] .tb-stat b{color:#E7C87E!important}
 html[data-theme="black"] .tb a:not(.tb-btn),html[data-theme="black"] .tb-sheet a:not(.tb-btn),
 html[data-theme="black"] .tb-admin a:not(.tb-btn){color:#E7C87E}
@@ -1561,7 +1549,6 @@ html[data-theme="black"] .tb-alogin-card .lg{background:rgba(248,245,237,.94)!im
               <span data-design-text-token="label-lg" data-txkey="heroBtnPlan">Plan Your Trip</span>
             </button>
           </div>
-          <div class="tb-hero-tours"><button type="button" class="tb-tours-btn" data-act="go" data-a="packages" aria-label="আমাদের ট্যুর গুলো দেখুন"><span class="tb-tours-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19L9.5 8l3.5 5L15.5 9 21 19H3Z"/><circle cx="17.5" cy="5.5" r="1.8"/></svg></span><span class="tb-tours-txt"><span data-txkey="heroToursBtn">আমাদের ট্যুর গুলো দেখুন</span><small data-txkey="heroToursSub">সাজেক · কক্সবাজার · সিলেটসহ সব প্যাকেজ একসাথে</small></span><span class="tb-tours-chev" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></span></button></div>
         </div>
 
         <!-- Adapted Mobile Torn-Paper Bangladesh Landscape Artwork -->
@@ -1682,7 +1669,6 @@ html[data-theme="black"] .tb-alogin-card .lg{background:rgba(248,245,237,.94)!im
                 <span data-design-text-token="label-lg" data-txkey="heroBtnPlan">Plan Your Trip</span>
               </button>
             </div>
-            <div class="tb-hero-tours"><button type="button" class="tb-tours-btn" data-act="go" data-a="packages" aria-label="আমাদের ট্যুর গুলো দেখুন"><span class="tb-tours-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19L9.5 8l3.5 5L15.5 9 21 19H3Z"/><circle cx="17.5" cy="5.5" r="1.8"/></svg></span><span class="tb-tours-txt"><span data-txkey="heroToursBtn">আমাদের ট্যুর গুলো দেখুন</span><small data-txkey="heroToursSub">সাজেক · কক্সবাজার · সিলেটসহ সব প্যাকেজ একসাথে</small></span><span class="tb-tours-chev" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></span></button></div>
           </div>
 
           <!-- Panoramic Torn-Paper Bangladesh Landscape Artwork -->
@@ -1808,7 +1794,6 @@ html[data-theme="black"] .tb-alogin-card .lg{background:rgba(248,245,237,.94)!im
                 <span data-design-text-token="label-lg" data-txkey="heroBtnPlan">Plan Your Trip</span>
               </button>
             </div>
-            <div class="tb-hero-tours"><button type="button" class="tb-tours-btn" data-act="go" data-a="packages" aria-label="আমাদের ট্যুর গুলো দেখুন"><span class="tb-tours-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19L9.5 8l3.5 5L15.5 9 21 19H3Z"/><circle cx="17.5" cy="5.5" r="1.8"/></svg></span><span class="tb-tours-txt"><span data-txkey="heroToursBtn">আমাদের ট্যুর গুলো দেখুন</span><small data-txkey="heroToursSub">সাজেক · কক্সবাজার · সিলেটসহ সব প্যাকেজ একসাথে</small></span><span class="tb-tours-chev" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></span></button></div>
           </div>
 
           <!-- Panoramic Torn-Paper Bangladesh Landscape Artwork -->
@@ -2173,7 +2158,7 @@ function removeChildSystem(){
 /* Search/filter box removed completely (Delowar via Boss, 2026-12-27):
    the "আপনার ট্যুর খুঁজুন" box is gone from the homepage on every device.
    Saved/cloud site_data loses its section toggle and texts, so it can
-   never come back. The "আমাদের ট্যুর গুলো দেখুন" hero button stays. */
+   never come back. */
 function removeSearchSystem(){
  db.settings=db.settings||{};
  if(db.settings.hide)delete db.settings.hide.search;
@@ -2182,6 +2167,15 @@ function removeSearchSystem(){
   'budgetAny','budget1','budget2','budget3','budget4','searchDur','durAll',
   'durDay','durRelax','searchPeople','searchPeoplePh','searchSort','sortPop',
   'sortLow','sortHigh','sortNew','searchBtn','resetBtn'].forEach(function(k){delete tx[k]})}
+/* Gold "আমাদের ট্যুর গুলো দেখুন" hero button removed completely
+   (Boss, 2026-12-27): gone from the hero on every device. Saved/cloud
+   site_data loses its section toggle and texts, so it can never come
+   back. The search box above stays removed too. */
+function removeHeroToursSystem(){
+ db.settings=db.settings||{};
+ if(db.settings.hide)delete db.settings.hide.heroTours;
+ var tx=db.settings.text||{};
+ delete tx.heroToursBtn;delete tx.heroToursSub}
 /* ===== Online database (Supabase) — Boss, 2026-12-23 =====
    The whole site is online now:
    - site_data row "main" holds everything Admin edits (packages, texts,
@@ -2374,7 +2368,7 @@ function cloudMerge(mainRow,rows,full){
   if(db.settings.contact.email==null)db.settings.contact.email='mddelowarhosain227@gmail.com';
   if(!Array.isArray(db.settings.adminUsers)||!db.settings.adminUsers.length)
    db.settings.adminUsers=[{id:'u-owner',name:'Admin',role:'owner',phone:'01850599232',email:'mddelowarhosain227@gmail.com',pass:'h1:d25b71f40280d936dfbbace6f87c78b1b35663bd8ad998b7821731412e413efa'}];
-  migrateFbPage();removeChildSystem();removeSearchSystem();
+  migrateFbPage();removeChildSystem();removeSearchSystem();removeHeroToursSystem();
   cloudKnown.__main=JSON.stringify(sharedState());
   changed=true}
  ensureRecIds();
@@ -2686,7 +2680,7 @@ if(db.settings.contact.phone==null)db.settings.contact.phone='01850599232';
 if(db.settings.contact.email==null)db.settings.contact.email='mddelowarhosain227@gmail.com';
 if(db.settings.contact.office==null)db.settings.contact.office='কাশিপুর, বড় মসজিদ মার্কেট, ফতুল্লা, নারায়ণগঞ্জ';
 db.settings.social=db.settings.social||{};
-migrateFbPage();removeChildSystem();removeSearchSystem();
+migrateFbPage();removeChildSystem();removeSearchSystem();removeHeroToursSystem();
 /* ===== Admin team, roles & custom permissions (Boss, 2026-12-23) =====
    Login = mobile number OR Gmail + password (eye icon shows the password).
    Each member's permissions are ticked one by one in Admin > টিম ও রোল;
@@ -2909,7 +2903,6 @@ var SECTIONS=[
  ['mountain','পাহাড়ের লোগো (অফার কার্ড বন্ধ থাকলে)','.tb-mountain','অফার কার্ড চালু করলে কার্ডটাই এই জায়গায় আসবে'],
  ['heroSub','হিরোর নিচের ছোট লেখা','.tb-hero-subrow',''],
  ['heroBtns','হিরো বাটন','.tb-hero-btns',''],
- ['heroTours','"আমাদের ট্যুর গুলো দেখুন" বাটন (হিরো)','.tb-hero-tours','চাপ দিলে ট্যুর প্যাকেজে নিয়ে যায়'],
  ['reviewform','রিভিউ লেখার ফর্ম','#tb-reviewform',''],
  ['newsform','সাবস্ক্রাইব ফর্ম','#tb-newsform',''],
  ['visitors','ভিজিটর কাউন্টার (ফুটারে)','#tb-visitors-wrap',''],
@@ -2940,8 +2933,6 @@ var TEXTGROUPS=[
  ['__heroOffer','অফার কার্ডের লেখা (কার্ড চালু থাকলে)','৳১,৩০০ থেকে · প্রতি বৃহস্পতিবার'],
  ['heroBtnExplore','হিরো বাটন ১','Explore Tours'],
  ['heroBtnPlan','হিরো বাটন ২','Plan Your Trip'],
- ['heroToursBtn','"আমাদের ট্যুর গুলো দেখুন" বাটনের লেখা','আমাদের ট্যুর গুলো দেখুন'],
- ['heroToursSub','ওই বাটনের নিচের ছোট লেখা','সাজেক · কক্সবাজার · সিলেটসহ সব প্যাকেজ একসাথে'],
  ['hlSajek','হিরো গন্তব্য: সাজেক','Sajek'],['hlSajekSub','সাজেকের নিচের লেখা','Mountain Escape'],
  ['hlCox','হিরো গন্তব্য: কক্সবাজার',"Cox's Bazar"],['hlCoxSub','কক্সবাজারের নিচের লেখা','Endless Coast'],
  ['hlSylhet','হিরো গন্তব্য: সিলেট','Sylhet'],['hlSylhetSub','সিলেটের নিচের লেখা','Tea Garden Paradise'],
@@ -4674,7 +4665,7 @@ function renderAdmin(){
   r.readAsDataURL(file)});
  paintSync();
  var imp=$('s-import');
- if(imp)imp.addEventListener('change',function(){var f=imp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d.packages)throw 0;db=d;migrateFbPage();removeChildSystem();removeSearchSystem();save();logAct('ব্যাকআপ ইমপোর্ট করেছেন');renderAll();renderAdmin()}catch(e){$('s-ierr').textContent='ফাইলটি ঠিক ব্যাকআপ নয়।'}};r.readAsText(f)})}
+ if(imp)imp.addEventListener('change',function(){var f=imp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d.packages)throw 0;db=d;migrateFbPage();removeChildSystem();removeSearchSystem();removeHeroToursSystem();save();logAct('ব্যাকআপ ইমপোর্ট করেছেন');renderAll();renderAdmin()}catch(e){$('s-ierr').textContent='ফাইলটি ঠিক ব্যাকআপ নয়।'}};r.readAsText(f)})}
 function download(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'application/json'}));a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}
 var API={
 go:go,goHome:goHome,galSet:galSet,galMove:galMove,
@@ -5180,7 +5171,7 @@ Object.assign(EN,{"আগে নিচে পুরো বিস্তারি�
 Object.assign(EN,{"ঢাকা":"Dhaka","সেরা গন্তব্য":"Top destinations","থেকে প্যাকেজ শুরু":"Packages from","হিডেন চার্জ":"Hidden charges","হিরো স্লাইডার":"Hero slider","স্লাইডার চালু":"Slider on","স্লাইডার বন্ধ":"Slider off","কত সেকেন্ড পর পর ছবি বদলাবে":"Seconds between photos","স্লাইডারের ছবি (লিংক দিলে ওই ছবি দেখাবে, খালি রাখলে আসল ছবি)":"Slider photos (paste a link to replace, leave empty for the real photo)","অ্যাডমিন লিংক: ওয়েবসাইটের লিংকের শেষে #admin লিখলেই এই প্যানেল আসবে।":"Admin link: add #admin at the end of the website link to open this panel.","কক্সবাজারের ছবি":"Cox's Bazar photo","সিলেটের ছবি":"Sylhet photo","বান্দরবানের ছবি":"Bandarban photo","সুন্দরবনের ছবি":"Sundarbans photo"});
 Object.assign(EN,{"🔶 যেখানে যেখানে ঘুরবো (Tour Highlights)":"🔶 Places We Will Visit (Tour Highlights)","🔶 প্যাকেজে যা পাবেন (Package Includes)":"🔶 What the Package Includes","🔶 ট্যুরের সংক্ষিপ্ত প্লান":"🔶 Short Tour Plan","❤️ ইভেন্ট ফি":"❤️ Event Fee","🗣️ কোন হিডেন খরচ নাই":"🗣️ No hidden cost","💥 কাপল টোটাল":"💥 Couple Total","ছবির গ্যালারি":"Photo Gallery","আমাদের ট্যুরের আসল ছবি — পাহাড়, সমুদ্র আর সবুজ বাংলাদেশ।":"Real photos from our tours — hills, sea and green Bangladesh.","বুকিং ও যেকোনো প্রশ্নে":"For booking & any question","প্রতি বৃহস্পতিবার রাত · ঢাকা সায়েদাবাদ থেকে যাত্রা":"Every Thursday night · from Sayedabad, Dhaka","— ভ্রমণ নির্দেশনা":"— Travel guide"});
 Object.assign(EN,{"ট্যুরের গন্তব্য": "Tour destination", "লোকেশন ও ম্যাপ": "Location & map", "ম্যাপ দেখুন": "See map", "গুগল ম্যাপে দেখুন": "Open in Google Maps", "ঢাকা থেকে রুট দেখুন": "See route from Dhaka", "যাত্রা শুরু ও দেখা করার জায়গা": "Departure & meeting point", "প্রতি বৃহস্পতিবার রাতে রিজার্ভ বাস ছাড়ে। সঠিক জায়গা ও সময় বুকিংয়ের পর WhatsApp-এ জানিয়ে দেওয়া হয়।": "The reserved bus leaves every Thursday night. The exact place and time are sent on WhatsApp after booking.", "সায়েদাবাদ, ঢাকা": "Sayedabad, Dhaka", "গুগল ম্যাপ": "Google Map", "চন্দ্রনাথ পাহাড়, সীতাকুণ্ড, চট্টগ্রাম": "Chandranath Hill, Sitakunda, Chattogram", "কক্সবাজার সমুদ্রসৈকত, কক্সবাজার": "Cox's Bazar Sea Beach, Cox's Bazar", "জাফলং, সিলেট": "Jaflong, Sylhet", "কাপ্তাই লেক, রাঙামাটি": "Kaptai Lake, Rangamati", "ভোলাগঞ্জ সাদাপাথর, সিলেট": "Bholaganj Sada Pathar, Sylhet", "সুন্দরবন, খুলনা": "Sundarbans, Khulna", "বান্দরবান শহর": "Bandarban Town", "সাজেক ভ্যালি, রাঙামাটি": "Sajek Valley, Rangamati", "থানচি, বান্দরবান ও কক্সবাজার": "Thanchi, Bandarban & Cox's Bazar", "বান্দরবান ও কক্সবাজার": "Bandarban & Cox's Bazar", "মিরিঞ্জা ভ্যালি, লামা, বান্দরবান ও কক্সবাজার": "Mirinja Valley, Lama, Bandarban & Cox's Bazar", "সেন্টমার্টিন দ্বীপ, কক্সবাজার": "Saint Martin Island, Cox's Bazar", "লোকেশন (ম্যাপের সঙ্গে যে জায়গার নাম দেখাবে)": "Location (place name shown with the map)", "Google Map — জায়গার নাম বা লিংক": "Google Map — place name or link", "দেখা করার জায়গা (খালি রাখলে সায়েদাবাদ, ঢাকা)": "Meeting point (leave empty for Sayedabad, Dhaka)", "যেমন: সাজেক ভ্যালি, রাঙামাটি": "e.g. Sajek Valley, Rangamati", "যেমন: Sajek Valley, Rangamati — অথবা Google Maps লিংক": "e.g. Sajek Valley, Rangamati — or a Google Maps link", "গুগল ম্যাপ বসানো খুব সহজ": "Adding the Google Map is easy", "জায়গার নাম ইংরেজিতে লিখলেই হবে — যেমন “Sajek Valley, Rangamati”। চাইলে Google Maps থেকে কপি করা পুরো লিংক, শেয়ার লিংক বা Embed কোডও বসাতে পারবেন। ছোট শেয়ার লিংক দিলে বাটনে ওই লিংকই খুলবে, আর পেজের ভিতরের ম্যাপ জায়গার নাম দিয়ে দেখাবে। খালি রাখলে গন্তব্যের নাম দিয়ে নিজে নিজে ম্যাপ বসে যাবে। সেভ করার আগে নিচের বাটনে ম্যাপটা দেখে নিন।": "Just write the place name in English — for example “Sajek Valley, Rangamati”. You can also paste a full Google Maps link, a share link, or the Embed code. With a short share link the button opens that exact link and the map on the page is drawn from the place name. Leave it empty and the map is made from the destination name. Check it with the button below before saving.", "ম্যাপ ঠিক আছে কিনা দেখুন": "Check the map", "আগে জায়গার নাম বা Google Map লিংক লিখুন।": "First write a place name or a Google Map link."});
-Object.assign(EN,{"আমাদের Facebook পেজ ঘুরে দেখুন": "Visit our Facebook page", "নতুন ট্যুর, ছবি আর অফার সবার আগে ওখানেই": "New tours, photos and offers land there first", "আমাদের ট্যুর গুলো দেখুন": "See Our Tours", "সাজেক · কক্সবাজার · সিলেটসহ সব প্যাকেজ একসাথে": "Sajek, Cox's Bazar, Sylhet & all packages together", "\"আমাদের ট্যুর গুলো দেখুন\" বাটন (হিরো)": "\"See Our Tours\" button (hero)", "চাপ দিলে ট্যুর প্যাকেজে নিয়ে যায়": "Tap takes visitors to the tour packages", "\"আমাদের ট্যুর গুলো দেখুন\" বাটনের লেখা": "\"See Our Tours\" button text", "ওই বাটনের নিচের ছোট লেখা": "Small text under that button", "সোশ্যাল মিডিয়ায় আমরা": "Find us on social media", "আমাদের Facebook পেজ": "Our Facebook page", "দেখানো হচ্ছে": "Showing", "লুকানো আছে": "Hidden", "লুকানো": "Hidden", "লুকান": "Hide", "পাসওয়ার্ড লাগবে না। শুধু নাম আর মোবাইল নম্বর — অথবা নাম আর Gmail দিলেই লগইন হয়ে যাবে। তাহলে আপনার বুকিং আর উইশলিস্ট এখানে দেখতে পাবেন।": "No password needed. Just your name and mobile number — or your name and Gmail — and you are logged in, with your bookings and wishlist here.", "অথবা Gmail": "Or Gmail", "লগইন করুন": "Log in", "লগইন ছাড়াও প্যাকেজ দেখা, উইশলিস্ট আর বুকিং — সবই করা যায়। এই তথ্য আপাতত এই ব্রাউজারেই থাকে।": "You can browse packages, use the wishlist and book without logging in too. This stays in this browser for now.", "আপনার নাম লিখুন।": "Please write your name.", "সঠিক মোবাইল নম্বর (01XXXXXXXXX) অথবা Gmail দিন।": "Give a correct mobile number (01XXXXXXXXX) or a Gmail address.", "ওয়েবসাইটের লেখা ও সেকশন": "Website text & sections", "যোগাযোগ ও সোশ্যাল": "Contact & social", "প্রশ্ন-উত্তর": "FAQ", "সার্ভিস": "Services", "ভ্রমণের ধরন": "Trip types", "সেকশন দেখানো / লুকানো": "Show / hide sections", "যোগাযোগের তথ্য": "Contact information", "সোশ্যাল মিডিয়া লিংক": "Social media links", "সব লেখা সেভ করুন": "Save all text", "যোগাযোগ ও লিংক সেভ করুন": "Save contact & links", "নিশ্চিত? আবার চাপুন": "Sure? Tap again", "ছবি মুছুন": "Delete photo", "হিরো — প্রথম স্ক্রিনের লেখা": "Hero — first screen text", "সেকশনের শিরোনাম": "Section headings", "অফার, সুবিধা ও অন্য লেখা": "Offer, included & other text"});
+Object.assign(EN,{"আমাদের Facebook পেজ ঘুরে দেখুন": "Visit our Facebook page", "নতুন ট্যুর, ছবি আর অফার সবার আগে ওখানেই": "New tours, photos and offers land there first", "সোশ্যাল মিডিয়ায় আমরা": "Find us on social media", "আমাদের Facebook পেজ": "Our Facebook page", "দেখানো হচ্ছে": "Showing", "লুকানো আছে": "Hidden", "লুকানো": "Hidden", "লুকান": "Hide", "পাসওয়ার্ড লাগবে না। শুধু নাম আর মোবাইল নম্বর — অথবা নাম আর Gmail দিলেই লগইন হয়ে যাবে। তাহলে আপনার বুকিং আর উইশলিস্ট এখানে দেখতে পাবেন।": "No password needed. Just your name and mobile number — or your name and Gmail — and you are logged in, with your bookings and wishlist here.", "অথবা Gmail": "Or Gmail", "লগইন করুন": "Log in", "লগইন ছাড়াও প্যাকেজ দেখা, উইশলিস্ট আর বুকিং — সবই করা যায়। এই তথ্য আপাতত এই ব্রাউজারেই থাকে।": "You can browse packages, use the wishlist and book without logging in too. This stays in this browser for now.", "আপনার নাম লিখুন।": "Please write your name.", "সঠিক মোবাইল নম্বর (01XXXXXXXXX) অথবা Gmail দিন।": "Give a correct mobile number (01XXXXXXXXX) or a Gmail address.", "ওয়েবসাইটের লেখা ও সেকশন": "Website text & sections", "যোগাযোগ ও সোশ্যাল": "Contact & social", "প্রশ্ন-উত্তর": "FAQ", "সার্ভিস": "Services", "ভ্রমণের ধরন": "Trip types", "সেকশন দেখানো / লুকানো": "Show / hide sections", "যোগাযোগের তথ্য": "Contact information", "সোশ্যাল মিডিয়া লিংক": "Social media links", "সব লেখা সেভ করুন": "Save all text", "যোগাযোগ ও লিংক সেভ করুন": "Save contact & links", "নিশ্চিত? আবার চাপুন": "Sure? Tap again", "ছবি মুছুন": "Delete photo", "হিরো — প্রথম স্ক্রিনের লেখা": "Hero — first screen text", "সেকশনের শিরোনাম": "Section headings", "অফার, সুবিধা ও অন্য লেখা": "Offer, included & other text"});
 Object.assign(EN,{"ধন্যবাদ! আপনার তথ্য তৈরি": "Thank you! Your details are ready", "WhatsApp আবার খুলুন": "Open WhatsApp again", "WhatsApp খুলে গেছে — ওখানে শুধু": "WhatsApp has opened — just tap", "চাপ দিলেই আপনার অর্ডার আমাদের কাছে পৌঁছে যাবে। WhatsApp না খুললে নিচের বাটনে চাপ দিন।": "there and your order will reach us. If WhatsApp did not open, tap the button below.", "চাপ দিলেই আপনার বুকিং আমাদের কাছে পৌঁছে যাবে। আমরা পেমেন্ট নম্বর নিশ্চিত করে বুকিং কনফার্ম করব। WhatsApp না খুললে নিচের বাটনে চাপ দিন।": "there and your booking will reach us. We will confirm the payment number and your booking. If WhatsApp did not open, tap the button below.", "ধন্যবাদ! WhatsApp খুললে শুধু Send চাপ দিন।": "Thank you! Just tap Send when WhatsApp opens.", "মোট ভিজিটর": "Total visitors", "WhatsApp-এ বুকিং পাঠান": "Send booking on WhatsApp", "WhatsApp-এ জানুন": "Ask on WhatsApp", "লোকেশন ও ম্যাপ": "Location & Map", "ম্যাপ দেখুন": "See map", "ট্যুরের গন্তব্য": "Tour destination", "যাত্রা শুরু ও দেখা করার জায়গা": "Departure & meeting point", "প্রতি বৃহস্পতিবার রাতে রিজার্ভ বাস ছাড়ে। সঠিক জায়গা ও সময় বুকিংয়ের পর WhatsApp-এ জানিয়ে দেওয়া হয়।": "The reserved bus leaves every Thursday night. The exact place and time are shared on WhatsApp after booking.", "গুগল ম্যাপে দেখুন": "View on Google Maps", "ঢাকা থেকে রুট দেখুন": "See route from Dhaka", "এই প্যাকেজ বুকিং করুন": "Book this package", "বুকিং ফর্ম": "Booking form", "যাত্রার তারিখ (বৃহস্পতিবার) *": "Travel date (Thursday) *", "রুমের ধরন": "Room type", "কুপন কোড (থাকলে)": "Coupon code (if any)", "আপনার তথ্য": "Your details", "এখন অগ্রিম দেবেন": "Advance to pay now", "বাকি থাকবে": "Remaining", "সাবটোটাল": "Subtotal", "সর্বমোট": "Total", "এই ট্যুরের রিভিউ": "Reviews for this tour", "আপনার রিভিউ লিখুন": "Write your review", "দিন অনুযায়ী পরিকল্পনা": "Day-by-day plan", "খাবার, যাতায়াত, থাকা ও গাইড": "Food, transport, stay & guide", "যা থাকছে / থাকছে না": "What's included / not included", "বুকিং, বাতিল ও রিফান্ড": "Booking, cancellation & refund", "কাস্টম ট্যুর বুকিং করতে চাই।": "I want to book a custom tour.", "Tourbuzz BD লোগো": "Tourbuzz BD logo", "ট্যুরবাজ বি.ডি — Tourbuzz BD লোগো": "Tourbuzz BD logo"});
 var DICT={},RULES=[];
 function escRe(x){return x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
